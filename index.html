@@ -44,14 +44,15 @@
       box-shadow: 0 0 20px -5px rgba(245, 158, 11, 0.35);
     }
 
-    /* Shopee Orange Button Styling (Guaranteed Render) */
+    /* Shopee Orange Button Styling */
     .btn-shopee {
-      background: linear-gradient(135deg, #FF6533 0%, #EE4D2D 100%);
-      box-shadow: 0 6px 18px -4px rgba(238, 77, 45, 0.55);
+      background: linear-gradient(135deg, #FF6533 0%, #EE4D2D 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px -4px rgba(238, 77, 45, 0.6) !important;
     }
     .btn-shopee:hover {
-      background: linear-gradient(135deg, #ff774a 0%, #f55838 100%);
-      box-shadow: 0 8px 22px -4px rgba(238, 77, 45, 0.75);
+      background: linear-gradient(135deg, #ff774a 0%, #f55838 100%) !important;
+      box-shadow: 0 8px 22px -4px rgba(238, 77, 45, 0.8) !important;
     }
 
     /* Drag and drop highlight */
@@ -60,10 +61,9 @@
       background-color: rgba(245, 158, 11, 0.08) !important;
     }
 
-    /* Smooth card hide transition when passing behind transparent sticky search bar */
+    /* Card styling with clean border & smooth interaction */
     .part-card {
-      transition: opacity 0.14s ease-out, transform 0.14s ease-out, border-color 0.2s ease, background-color 0.2s ease;
-      will-change: opacity, transform;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
   </style>
 </head>
@@ -77,22 +77,22 @@
 
     <!-- ================= HEADER PROFIL ================= -->
     <header class="bg-[#161a20]/95 backdrop-blur-md border border-[#252b36] rounded-2xl p-5 shadow-xl relative overflow-hidden">
-      <!-- Subtle Retro Corner Tag -->
-      <div class="absolute top-0 right-0 bg-[#21262f]/90 border-b border-l border-[#303642] px-2.5 py-1 rounded-bl-xl">
-        <span class="font-mono text-[10px] tracking-widest uppercase text-amber-400 font-bold">SPEC // 90s JDM</span>
+      <!-- Subtle Retro Corner Tag (Tap 5x to toggle Admin Mode) -->
+      <div id="secret-admin-trigger" class="absolute top-0 right-0 bg-[#21262f]/90 border-b border-l border-[#303642] px-2.5 py-1 rounded-bl-xl select-none cursor-default">
+        <span class="font-mono text-[10px] tracking-widest uppercase font-bold" style="color: #FBBF24;">SPEC // 90s JDM</span>
       </div>
 
       <div class="flex items-center gap-4">
         <!-- Avatar / Profile Photo -->
         <div class="relative shrink-0">
-          <div id="header-avatar-trigger" title="Klik atau tarik foto ke sini untuk mengganti foto profil" class="group relative block w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-900 border-2 border-amber-500/80 hover:border-red-500 p-0.5 overflow-hidden jdm-glow transition cursor-pointer">
+          <div id="header-avatar-trigger" class="group relative block w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-900 border-2 border-amber-500/80 p-0.5 overflow-hidden jdm-glow transition hover:border-red-500 cursor-pointer" title="Klik untuk mengganti foto profil">
             <img id="profile-avatar-img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2235%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233a291a%22%2F%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%231e1713%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d0f12%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22skin%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d59568%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b9784e%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22lens%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236e3a2d%22%20stop-opacity%3D%220.88%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%233b221e%22%20stop-opacity%3D%220.94%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22frame%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231b1817%22%2F%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%2333231a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238c4f2b%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22url(%23bg)%22%2F%3E%3Cpath%20d%3D%22M22%20240%20C32%20196%2C%2072%20184%2C%20120%20184%20C168%20184%2C%20208%20196%2C%20218%20240%20Z%22%20fill%3D%22%23b7c0cb%22%2F%3E%3Cpath%20d%3D%22M78%20186%20Q120%20212%20162%20186%20L152%20178%20Q120%20198%2088%20178%20Z%22%20fill%3D%22%23949fab%22%2F%3E%3Cpath%20d%3D%22M92%20152%20L92%20192%20Q120%20206%20148%20192%20L148%20152%20Z%22%20fill%3D%22%23b5744a%22%2F%3E%3Cpath%20d%3D%22M68%2092%20C68%2054%2C%20172%2054%2C%20172%2092%20C174%20138%2C%20152%20172%2C%20120%20174%20C88%20172%2C%2066%20138%2C%2068%2092%20Z%22%20fill%3D%22url(%23skin)%22%2F%3E%3Cpath%20d%3D%22M64%2094%20C56%2054%2C%2082%2026%2C%20122%2026%20C162%2026%2C%20184%2052%2C%20176%2094%20C172%2072%2C%20156%2058%2C%20120%2058%20C86%2058%2C%2070%2072%2C%2064%2094%20Z%22%20fill%3D%22%231e1815%22%2F%3E%3Cpath%20d%3D%22M74%2044%20Q102%2024%20134%2030%20Q158%2028%20170%2048%20Q144%2040%20116%2044%20Q90%2042%2074%2044%20Z%22%20fill%3D%22%233a2c22%22%20opacity%3D%220.65%22%2F%3E%3Cpath%20d%3D%22M77%2092%20Q94%2084%20111%2091%22%20fill%3D%22none%22%20stroke%3D%22%231d1714%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M129%2091%20Q146%2084%20163%2092%22%20fill%3D%22none%22%20stroke%3D%22%231d1714%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%22106%22%20rx%3D%227%22%20ry%3D%224.5%22%20fill%3D%22%231d1512%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%22105%22%20r%3D%221.6%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.8%22%2F%3E%3Cellipse%20cx%3D%22145%22%20cy%3D%22106%22%20rx%3D%227%22%20ry%3D%224.5%22%20fill%3D%22%231d1512%22%2F%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%22105%22%20r%3D%221.6%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2295%22%20width%3D%2241%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23lens)%22%20stroke%3D%22url(%23frame)%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22125%22%20y%3D%2295%22%20width%3D%2241%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23lens)%22%20stroke%3D%22url(%23frame)%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M115%20103%20Q120%20100%20125%20103%22%20fill%3D%22none%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2266%22%20y1%3D%22101%22%20x2%3D%2274%22%20y2%3D%22102%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22166%22%20y1%3D%22102%22%20x2%3D%22174%22%20y2%3D%22101%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M80%2099%20L92%2099%20L84%20117%20L78%20117%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cpath%20d%3D%22M131%2099%20L143%2099%20L135%20117%20L129%20117%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cpath%20d%3D%22M120%20106%20L116%20128%20Q120%20132%20125%20128%22%20fill%3D%22none%22%20stroke%3D%22%239b5c37%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M105%20145%20Q120%20139%20135%20145%20Q120%20148%20105%20145%20Z%22%20fill%3D%22%23a85948%22%2F%3E%3Cpath%20d%3D%22M106%20146%20Q120%20156%20134%20146%20Q120%20151%20106%20146%20Z%22%20fill%3D%22%23c76e5c%22%2F%3E%3C%2Fsvg%3E" alt="alberttt | archives 2000 profile" style="object-position: center 20%;" class="w-full h-full object-cover rounded-full pointer-events-none">
-            <!-- Hover Upload Badge Overlay -->
-            <div class="absolute inset-0 bg-black/65 group-hover:opacity-100 flex flex-col items-center justify-center rounded-full transition-opacity pointer-events-none opacity-0">
+            <!-- Hover Upload Badge Overlay (Admin Only) -->
+            <div id="header-avatar-overlay" class="absolute inset-0 bg-black/65 group-hover:opacity-100 flex-col items-center justify-center rounded-full transition-opacity pointer-events-none opacity-0 hidden">
               <span class="text-sm leading-none">📷</span>
               <span class="font-mono text-[9px] font-bold text-amber-400 mt-0.5 tracking-tight">Ganti Foto</span>
             </div>
-            <input type="file" id="header-avatar-file" accept="image/*" aria-label="Upload Foto Profil" class="avatar-file-input absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+            <input type="file" id="header-avatar-file" accept="image/*" aria-label="Upload Foto Profil" class="avatar-file-input absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 hidden">
           </div>
           <!-- Online / Active Dot -->
           <span class="absolute bottom-0 right-0 flex h-4 w-4 pointer-events-none">
@@ -103,9 +103,9 @@
 
         <!-- Title & Handle Badge -->
         <div class="flex-1 min-w-0">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 mb-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-            <span id="profile-handle-badge" class="font-mono text-[11px] font-semibold text-amber-400 truncate">@albertbagas.15 • SPEC 90s</span>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full mb-1.5" style="background-color: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.35);">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #EF4444;"></span>
+            <span id="profile-handle-badge" class="font-mono text-[11px] font-semibold truncate" style="color: #FBBF24;">@albertbagas.15 • SPEC 90s</span>
           </div>
           <h1 id="profile-brand-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">alberttt | archives 2000</h1>
           <p id="profile-subtitle" class="font-mono text-[11px] text-gray-400 mt-0.5 truncate">@albertbagas.15 • Suzuki Escudo Nomade 2000 &amp; Honda Jazz RS</p>
@@ -118,7 +118,7 @@
       <!-- Social & Quick Action Row -->
       <div class="mt-4 pt-3.5 border-t border-[#252b36] flex items-center justify-between gap-2">
         <a id="profile-tiktok-link" href="https://www.tiktok.com/@albertbagas.15" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0d0f12] hover:bg-[#21262f] border border-[#303642] text-xs font-semibold text-white transition active:scale-95">
-          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4" style="color: #FBBF24;" fill="currentColor" viewBox="0 0 24 24">
             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
           </svg>
           <span id="profile-tiktok-label">TikTok @albertbagas.15</span>
@@ -126,13 +126,13 @@
         </a>
 
         <div class="text-right font-mono text-[11px] text-gray-400">
-          <span id="total-parts-count" class="text-amber-400 font-bold">4</span> PARTS TERDAFTAR
+          <span id="total-parts-count" class="font-bold" style="color: #FBBF24;">4</span> PARTS TERDAFTAR
         </div>
       </div>
     </header>
 
-    <!-- ================= SEARCH & FILTER ================= -->
-    <section id="sticky-search-bar" class="mt-4 space-y-3 sticky top-0 z-20 pt-3 pb-2 bg-transparent">
+    <!-- ================= SEARCH & FILTER (100% TRANSPARENT) ================= -->
+    <section id="sticky-search-bar" class="mt-4 space-y-3 sticky top-0 z-20 pt-3 pb-2" style="background: transparent !important;">
       <!-- Search Input -->
       <div class="relative">
         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -140,7 +140,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
         </div>
-        <input type="text" id="search-input" placeholder="Cari nama part atau nomor kode, misal: 01, lampu, stir..." class="w-full pl-10 pr-9 py-3 bg-[#161a20] border border-[#252b36] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-xl text-sm text-white placeholder-gray-400 outline-none transition">
+        <input type="text" id="search-input" placeholder="Cari nama part atau nomor kode, misal: 01, lampu, stir..." class="w-full pl-10 pr-9 py-3 bg-[#161a20] border border-[#252b36] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-xl text-sm text-white placeholder-gray-400 outline-none transition shadow-lg">
         <button id="clear-search" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white" title="Hapus pencarian">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -149,7 +149,7 @@
       </div>
 
       <!-- Category Filter Pills -->
-      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"><button type="button" data-category="Semua" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-amber-500 text-zinc-950 shadow-md">Semua</button><button type="button" data-category="Audio &amp; Elektrikal" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Audio &amp; Elektrikal</button><button type="button" data-category="Eksterior &amp; Aksesoris" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Eksterior &amp; Aksesoris</button><button type="button" data-category="Interior" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Interior</button><button type="button" data-category="Mesin" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Mesin</button><button type="button" data-category="Perawatan &amp; DIY" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Perawatan &amp; DIY</button></div>
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"><button type="button" data-category="Semua" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-md" style="background-color: #F59E0B; color: #09090b;">Semua</button><button type="button" data-category="Audio &amp; Elektrikal" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]" style="">Audio &amp; Elektrikal</button><button type="button" data-category="Eksterior &amp; Aksesoris" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]" style="">Eksterior &amp; Aksesoris</button><button type="button" data-category="Interior" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]" style="">Interior</button><button type="button" data-category="Mesin" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]" style="">Mesin</button><button type="button" data-category="Perawatan &amp; DIY" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]" style="">Perawatan &amp; DIY</button></div>
     </section>
 
     <!-- ================= DAFTAR PRODUK / PARTS ================= -->
@@ -160,7 +160,7 @@
             <div class="shrink-0 flex flex-col items-center gap-1.5">
               <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#01</span>
+                <span class="font-mono text-base font-extrabold leading-tight" style="color: #FBBF24;">#01</span>
               </div>
               <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">🏷️</span>
@@ -174,7 +174,7 @@
                   <span>🏷️</span>
                   <span>Eksterior &amp; Aksesoris</span>
                 </span>
-                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold" style="color: #FF6533;">SHOPEE</span>
               </div>
 
               <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
@@ -184,7 +184,7 @@
               <p class="mt-1 text-xs text-gray-400 leading-relaxed">Talang air silver buat Suzuki VES.</p>
 
               <div class="mt-3.5">
-                <a href="https://s.shopee.co.id/4VesDHUt5A" target="_blank" rel="noopener noreferrer" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
+                <a href="https://s.shopee.co.id/4VesDHUt5A" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #FF6533 0%, #EE4D2D 100%); color: #ffffff; box-shadow: 0 6px 18px -4px rgba(238, 77, 45, 0.6);" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                   </svg>
@@ -201,7 +201,7 @@
             <div class="shrink-0 flex flex-col items-center gap-1.5">
               <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#02</span>
+                <span class="font-mono text-base font-extrabold leading-tight" style="color: #FBBF24;">#02</span>
               </div>
               <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">💡</span>
@@ -215,7 +215,7 @@
                   <span>💡</span>
                   <span>Eksterior &amp; Aksesoris</span>
                 </span>
-                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold" style="color: #FF6533;">SHOPEE</span>
               </div>
 
               <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
@@ -225,7 +225,7 @@
               <p class="mt-1 text-xs text-gray-400 leading-relaxed">Lampu utama terang PnP dan OEM look.</p>
 
               <div class="mt-3.5">
-                <a href="https://s.shopee.co.id/8KramNWKyz" target="_blank" rel="noopener noreferrer" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
+                <a href="https://s.shopee.co.id/8KramNWKyz" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #FF6533 0%, #EE4D2D 100%); color: #ffffff; box-shadow: 0 6px 18px -4px rgba(238, 77, 45, 0.6);" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                   </svg>
@@ -242,7 +242,7 @@
             <div class="shrink-0 flex flex-col items-center gap-1.5">
               <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#03</span>
+                <span class="font-mono text-base font-extrabold leading-tight" style="color: #FBBF24;">#03</span>
               </div>
               <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">💡</span>
@@ -256,7 +256,7 @@
                   <span>💡</span>
                   <span>Eksterior &amp; Aksesoris</span>
                 </span>
-                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold" style="color: #FF6533;">SHOPEE</span>
               </div>
 
               <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
@@ -266,7 +266,7 @@
               <p class="mt-1 text-xs text-gray-400 leading-relaxed">Lampu tembak buat maksimalin penerangan.</p>
 
               <div class="mt-3.5">
-                <a href="https://s.shopee.co.id/3qPBQFWdMq" target="_blank" rel="noopener noreferrer" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
+                <a href="https://s.shopee.co.id/3qPBQFWdMq" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #FF6533 0%, #EE4D2D 100%); color: #ffffff; box-shadow: 0 6px 18px -4px rgba(238, 77, 45, 0.6);" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                   </svg>
@@ -283,7 +283,7 @@
             <div class="shrink-0 flex flex-col items-center gap-1.5">
               <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#04</span>
+                <span class="font-mono text-base font-extrabold leading-tight" style="color: #FBBF24;">#04</span>
               </div>
               <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">💺</span>
@@ -297,7 +297,7 @@
                   <span>💺</span>
                   <span>Interior</span>
                 </span>
-                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold" style="color: #FF6533;">SHOPEE</span>
               </div>
 
               <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
@@ -307,7 +307,7 @@
               <p class="mt-1 text-xs text-gray-400 leading-relaxed">Stir nyaman tapi ganteng, belum termasuk bosskit.</p>
 
               <div class="mt-3.5">
-                <a href="https://s.shopee.co.id/8pnrNOeSAG" target="_blank" rel="noopener noreferrer" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
+                <a href="https://s.shopee.co.id/8pnrNOeSAG" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #FF6533 0%, #EE4D2D 100%); color: #ffffff; box-shadow: 0 6px 18px -4px rgba(238, 77, 45, 0.6);" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                   </svg>
@@ -321,11 +321,11 @@
 
     <!-- Empty Search State -->
     <div id="empty-state" class="hidden mt-8 bg-[#161a20]/80 border border-[#252b36] rounded-2xl p-8 text-center">
-      <div class="w-12 h-12 rounded-xl bg-[#21262f] text-amber-400 flex items-center justify-center mx-auto mb-3 font-mono font-bold text-lg">
+      <div class="w-12 h-12 rounded-xl bg-[#21262f] flex items-center justify-center mx-auto mb-3 font-mono font-bold text-lg" style="color: #FBBF24;">
         404
       </div>
       <h3 class="text-base font-bold text-white">Part tidak ditemukan</h3>
-      <p class="text-xs text-gray-400 mt-1">Coba cari dengan kata kunci lain atau ketik nomor kode seperti <span class="font-mono text-amber-400">01</span>, <span class="font-mono text-amber-400">02</span>.</p>
+      <p class="text-xs text-gray-400 mt-1">Coba cari dengan kata kunci lain atau ketik nomor kode seperti <span class="font-mono" style="color: #FBBF24;">01</span>, <span class="font-mono" style="color: #FBBF24;">02</span>.</p>
       <button id="reset-filter-btn" class="mt-4 px-4 py-2 rounded-xl bg-[#21262f] hover:bg-[#303642] text-xs font-semibold text-white transition">
         Tampilkan Semua Parts
       </button>
@@ -334,7 +334,7 @@
     <!-- ================= FOOTER & AFFILIATE DISCLOSURE ================= -->
     <footer class="mt-10 pt-6 border-t border-[#1e232c] text-center space-y-2">
       <p class="text-[11px] text-gray-400 leading-relaxed max-w-sm mx-auto">
-        <span class="text-amber-400 font-semibold">Info Affiliate:</span> Beberapa tautan di atas adalah link Shopee Affiliate. Harga tetap sama untukmu, namun membantu mendukung konten restorasi &amp; oprek garasi kami.
+        <span class="font-semibold" style="color: #FBBF24;">Info Affiliate:</span> Beberapa tautan di atas adalah link Shopee Affiliate. Harga tetap sama untukmu, namun membantu mendukung konten restorasi &amp; oprek garasi kami.
       </p>
       <p class="font-mono text-[11px] text-gray-500">
         BUILT FOR GARAGE LOG • <span id="footer-handle">@albertbagas.15</span>
@@ -343,8 +343,11 @@
 
   </main>
 
-  <!-- ================= FLOATING ADMIN / EDIT BUTTON ================= -->
-  <div class="fixed bottom-4 right-4 z-30 flex items-center gap-2">
+  <!-- ================= FLOATING ADMIN / EDIT BUTTON (HIDDEN FOR VISITORS) ================= -->
+  <div id="admin-floating-bar" class="fixed bottom-4 right-4 z-30 items-center gap-2 hidden">
+    <button id="lock-admin-btn" title="Sembunyikan Tombol Admin" class="flex items-center justify-center p-3 rounded-2xl bg-[#161a20]/95 hover:bg-[#21262f] text-gray-400 hover:text-red-400 border border-[#303642] shadow-2xl backdrop-blur-md text-xs font-semibold transition active:scale-95">
+      🔒
+    </button>
     <button id="toggle-edit-modal" class="flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#161a20]/95 hover:bg-[#21262f] text-gray-200 border border-[#303642] shadow-2xl backdrop-blur-md text-xs font-semibold transition active:scale-95">
       <span>⚙️</span>
       <span>Edit Katalog</span>
@@ -360,7 +363,7 @@
         <div>
           <h2 class="text-base font-bold text-white flex items-center gap-2">
             <span>⚙️ Kelola Katalog Parts</span>
-            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">ADMIN MODE</span>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded" style="background-color: rgba(245, 158, 11, 0.2); color: #FBBF24;">ADMIN MODE</span>
           </h2>
           <p class="text-[11px] text-gray-400 mt-0.5">Edit nama produk, catatan, atau tambah link Shopee baru.</p>
         </div>
@@ -377,14 +380,14 @@
         <!-- Export & Reset Bar -->
         <div class="bg-[#0d0f12]/90 border border-[#252b36] rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-amber-400">Siap Deploy ke GitHub Pages / Vercel?</span>
+            <span class="text-xs font-semibold" style="color: #FBBF24;">Siap Deploy ke GitHub Pages / Vercel?</span>
             <button id="reset-default-btn" class="text-[11px] text-red-400 hover:text-red-300 underline">Reset Default</button>
           </div>
           <p class="text-[11px] text-gray-400 leading-relaxed">
             Unduh file <strong>index.html</strong> bersih yang sudah memuat seluruh perubahan &amp; foto profil kamu, lalu upload ke repository GitHub.
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button id="download-html-btn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95">
+            <button id="download-html-btn" class="w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95" style="background-color: #059669;">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
               </svg>
@@ -450,7 +453,7 @@
           <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">🗂️ Kelola Kategori</h3>
           <div class="flex gap-2">
             <input type="text" id="new-category-input" placeholder="Nama kategori baru, misal: Kaki-Kaki, Velg..." class="flex-1 px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs text-white outline-none focus:border-amber-500">
-            <button id="add-category-btn" class="shrink-0 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition active:scale-95">
+            <button id="add-category-btn" class="shrink-0 px-3.5 py-2 rounded-lg font-bold text-xs transition active:scale-95" style="background-color: #F59E0B; color: #09090b;">
               + Tambah
             </button>
           </div>
@@ -498,7 +501,7 @@
           <div>
             <label class="block text-[11px] text-gray-400 mb-1">Ikon / Tanda Item</label>
             <div class="flex items-center gap-2 mb-1.5">
-              <input type="text" id="new-icon" value="🏷️" maxlength="6" placeholder="🎵 / JDM" class="w-20 px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-center text-sm font-bold text-amber-400 outline-none focus:border-amber-500">
+              <input type="text" id="new-icon" value="🏷️" maxlength="6" placeholder="🎵 / JDM" class="w-20 px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-center text-sm font-bold outline-none focus:border-amber-500" style="color: #FBBF24;">
               <span class="text-[10px] text-gray-400">Ketik emoji/teks singkat atau pilih cepat:</span>
             </div>
             <div id="new-icon-presets" class="flex flex-wrap gap-1.5"><button type="button" data-icon="🎵" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🎵</button><button type="button" data-icon="🔊" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🔊</button><button type="button" data-icon="📻" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">📻</button><button type="button" data-icon="🚙" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🚙</button><button type="button" data-icon="⚙️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">⚙️</button><button type="button" data-icon="🔧" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🔧</button><button type="button" data-icon="💺" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">💺</button><button type="button" data-icon="💡" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">💡</button><button type="button" data-icon="⚡" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">⚡</button><button type="button" data-icon="🏷️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🏷️</button><button type="button" data-icon="🛢️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🛢️</button><button type="button" data-icon="🛞" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🛞</button></div>
@@ -515,7 +518,7 @@
             <label class="block text-[11px] text-gray-400 mb-1">Link Affiliate Shopee</label>
             <input type="url" id="new-url" placeholder="https://s.shopee.co.id/..." class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-mono text-white outline-none focus:border-amber-500">
           </div>
-          <button id="add-part-btn" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition active:scale-95">
+          <button id="add-part-btn" class="w-full py-2.5 rounded-xl font-bold text-xs transition active:scale-95" style="background-color: #F59E0B; color: #09090b;">
             + Tambahkan ke Katalog
           </button>
         </div>
@@ -524,7 +527,7 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">Urutan &amp; Edit Daftar Parts</h3>
-            <button id="auto-renumber-btn" class="px-2.5 py-1 rounded-lg bg-[#21262f] hover:bg-[#303642] border border-[#303642] text-[11px] font-mono text-amber-400 transition active:scale-95">
+            <button id="auto-renumber-btn" class="px-2.5 py-1 rounded-lg bg-[#21262f] hover:bg-[#303642] border border-[#303642] text-[11px] font-mono transition active:scale-95" style="color: #FBBF24;">
               # Auto-Nomor Ulang
             </button>
           </div>
@@ -533,7 +536,7 @@
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
                 <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
-                <input type="text" value="01" onchange="updatePart(0, 'code', this.value)" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500">
+                <input type="text" value="01" onchange="updatePart(0, 'code', this.value)" style="color: #FBBF24;" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold outline-none focus:border-amber-500">
                 <input type="text" value="🏷️" maxlength="6" onchange="updatePart(0, 'icon', this.value)" class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500">
                 <select onchange="updatePart(0, 'category', this.value)" class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
                   <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
@@ -547,14 +550,14 @@
             </div>
             <input type="text" value="Talang Air Kalcer" placeholder="Nama Part" onchange="updatePart(0, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500">
             <input type="text" value="Talang air silver buat Suzuki VES." placeholder="Catatan singkat" onchange="updatePart(0, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500">
-            <input type="url" value="https://s.shopee.co.id/4VesDHUt5A" placeholder="https://s.shopee.co.id/..." onchange="updatePart(0, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500">
+            <input type="url" value="https://s.shopee.co.id/4VesDHUt5A" placeholder="https://s.shopee.co.id/..." onchange="updatePart(0, 'url', this.value)" style="color: #FB923C;" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono outline-none focus:border-amber-500">
           </div>
         
           <div draggable="true" data-index="1" class="admin-part-item bg-[#0d0f12] border border-[#252b36] rounded-xl p-3 space-y-2 transition">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
                 <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
-                <input type="text" value="02" onchange="updatePart(1, 'code', this.value)" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500">
+                <input type="text" value="02" onchange="updatePart(1, 'code', this.value)" style="color: #FBBF24;" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold outline-none focus:border-amber-500">
                 <input type="text" value="💡" maxlength="6" onchange="updatePart(1, 'icon', this.value)" class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500">
                 <select onchange="updatePart(1, 'category', this.value)" class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
                   <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
@@ -568,14 +571,14 @@
             </div>
             <input type="text" value="Lampu Utama H4 Terang" placeholder="Nama Part" onchange="updatePart(1, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500">
             <input type="text" value="Lampu utama terang PnP dan OEM look." placeholder="Catatan singkat" onchange="updatePart(1, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500">
-            <input type="url" value="https://s.shopee.co.id/8KramNWKyz" placeholder="https://s.shopee.co.id/..." onchange="updatePart(1, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500">
+            <input type="url" value="https://s.shopee.co.id/8KramNWKyz" placeholder="https://s.shopee.co.id/..." onchange="updatePart(1, 'url', this.value)" style="color: #FB923C;" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono outline-none focus:border-amber-500">
           </div>
         
           <div draggable="true" data-index="2" class="admin-part-item bg-[#0d0f12] border border-[#252b36] rounded-xl p-3 space-y-2 transition">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
                 <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
-                <input type="text" value="03" onchange="updatePart(2, 'code', this.value)" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500">
+                <input type="text" value="03" onchange="updatePart(2, 'code', this.value)" style="color: #FBBF24;" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold outline-none focus:border-amber-500">
                 <input type="text" value="💡" maxlength="6" onchange="updatePart(2, 'icon', this.value)" class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500">
                 <select onchange="updatePart(2, 'category', this.value)" class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
                   <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
@@ -589,14 +592,14 @@
             </div>
             <input type="text" value="Lampu Tembak Kuning Putih" placeholder="Nama Part" onchange="updatePart(2, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500">
             <input type="text" value="Lampu tembak buat maksimalin penerangan." placeholder="Catatan singkat" onchange="updatePart(2, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500">
-            <input type="url" value="https://s.shopee.co.id/3qPBQFWdMq" placeholder="https://s.shopee.co.id/..." onchange="updatePart(2, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500">
+            <input type="url" value="https://s.shopee.co.id/3qPBQFWdMq" placeholder="https://s.shopee.co.id/..." onchange="updatePart(2, 'url', this.value)" style="color: #FB923C;" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono outline-none focus:border-amber-500">
           </div>
         
           <div draggable="true" data-index="3" class="admin-part-item bg-[#0d0f12] border border-[#252b36] rounded-xl p-3 space-y-2 transition">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
                 <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
-                <input type="text" value="04" onchange="updatePart(3, 'code', this.value)" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500">
+                <input type="text" value="04" onchange="updatePart(3, 'code', this.value)" style="color: #FBBF24;" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold outline-none focus:border-amber-500">
                 <input type="text" value="💺" maxlength="6" onchange="updatePart(3, 'icon', this.value)" class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500">
                 <select onchange="updatePart(3, 'category', this.value)" class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
                   <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris">Eksterior &amp; Aksesoris</option><option value="Interior" selected="">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
@@ -610,7 +613,7 @@
             </div>
             <input type="text" value="Stir Ganteng Kalcer" placeholder="Nama Part" onchange="updatePart(3, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500">
             <input type="text" value="Stir nyaman tapi ganteng, belum termasuk bosskit." placeholder="Catatan singkat" onchange="updatePart(3, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500">
-            <input type="url" value="https://s.shopee.co.id/8pnrNOeSAG" placeholder="https://s.shopee.co.id/..." onchange="updatePart(3, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500">
+            <input type="url" value="https://s.shopee.co.id/8pnrNOeSAG" placeholder="https://s.shopee.co.id/..." onchange="updatePart(3, 'url', this.value)" style="color: #FB923C;" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono outline-none focus:border-amber-500">
           </div>
         </div>
         </div>
@@ -678,7 +681,8 @@
 ];
 
     const ICON_PRESETS = ["🎵", "🔊", "📻", "🚙", "⚙️", "🔧", "💺", "💡", "⚡", "🏷️", "🛢️", "🛞"];
-    const STORAGE_KEY = "alberttt_archives_2000_jdm_v3";
+    const STORAGE_KEY = "alberttt_archives_2000_jdm_v4";
+    const ADMIN_SESSION_KEY = "alberttt_admin_unlocked_v1";
 
     let profileData = { ...DEFAULT_PROFILE };
     let categoriesData = [...DEFAULT_CATEGORIES];
@@ -686,6 +690,91 @@
     let selectedCategory = "Semua";
     let searchQuery = "";
     let draggedIndex = null;
+    let isAdminMode = false;
+
+    function setAdminMode(enabled, persist = true) {
+      isAdminMode = Boolean(enabled);
+      const floatingBar = document.getElementById("admin-floating-bar");
+      const avatarOverlay = document.getElementById("header-avatar-overlay");
+      const avatarInput = document.getElementById("header-avatar-file");
+      const avatarTrigger = document.getElementById("header-avatar-trigger");
+
+      if (isAdminMode) {
+        if (floatingBar) {
+          floatingBar.classList.remove("hidden");
+          floatingBar.classList.add("flex");
+        }
+        if (avatarOverlay) {
+          avatarOverlay.classList.remove("hidden");
+          avatarOverlay.classList.add("flex");
+        }
+        if (avatarInput) avatarInput.classList.remove("hidden");
+        if (avatarTrigger) {
+          avatarTrigger.classList.add("hover:border-red-500", "cursor-pointer");
+          avatarTrigger.title = "Klik untuk mengganti foto profil";
+        }
+        if (persist) {
+          try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (e) {}
+        }
+      } else {
+        if (floatingBar) {
+          floatingBar.classList.add("hidden");
+          floatingBar.classList.remove("flex");
+        }
+        if (avatarOverlay) {
+          avatarOverlay.classList.add("hidden");
+          avatarOverlay.classList.remove("flex");
+        }
+        if (avatarInput) avatarInput.classList.add("hidden");
+        if (avatarTrigger) {
+          avatarTrigger.classList.remove("hover:border-red-500", "cursor-pointer");
+          avatarTrigger.removeAttribute("title");
+        }
+        try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+      }
+    }
+
+    function initAdminVisibility() {
+      const params = new URLSearchParams(window.location.search);
+      const isPreviewEnv = window.location.protocol === "about:" || window.location.protocol === "blob:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      let hasSession = false;
+      try { hasSession = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (e) {}
+
+      if (params.get("admin") === "1" || isPreviewEnv || hasSession) {
+        setAdminMode(true, !isPreviewEnv);
+      } else {
+        setAdminMode(false, false);
+      }
+
+      // Secret 5-tap trigger on "SPEC // 90s JDM" corner badge
+      let tapCount = 0;
+      let tapTimer = null;
+      const secretTrigger = document.getElementById("secret-admin-trigger");
+      if (secretTrigger) {
+        secretTrigger.addEventListener("click", () => {
+          tapCount++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
+          if (tapCount >= 5) {
+            tapCount = 0;
+            setAdminMode(!isAdminMode, true);
+            showToast(isAdminMode ? "Mode Admin aktif! Tombol Edit Katalog ditampilkan." : "Mode Admin dikunci.");
+          }
+        });
+      }
+
+      const lockBtn = document.getElementById("lock-admin-btn");
+      if (lockBtn) {
+        lockBtn.addEventListener("click", () => {
+          setAdminMode(false, false);
+          if (window.history && window.location.search.includes("admin=1")) {
+            const cleanUrl = window.location.pathname + window.location.hash;
+            window.history.replaceState({}, document.title, cleanUrl);
+          }
+          showToast("Mode Admin disembunyikan.");
+        });
+      }
+    }
 
     function loadData() {
       try {
@@ -755,9 +844,12 @@
       tabsEl.innerHTML = allTabs.map(cat => {
         const isActive = selectedCategory === cat;
         const cls = isActive
-          ? "cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-amber-500 text-zinc-950 shadow-md"
+          ? "cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-md"
           : "cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]";
-        return `<button type="button" data-category="${escapeHTML(cat)}" class="${cls}">${escapeHTML(cat)}</button>`;
+        const inlineStyle = isActive
+          ? "background-color: #F59E0B; color: #09090b;"
+          : "";
+        return `<button type="button" data-category="${escapeHTML(cat)}" class="${cls}" style="${inlineStyle}">${escapeHTML(cat)}</button>`;
       }).join("");
 
       tabsEl.querySelectorAll(".cat-btn").forEach(btn => {
@@ -815,7 +907,7 @@
             <div class="shrink-0 flex flex-col items-center gap-1.5">
               <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#${escapeHTML(part.code)}</span>
+                <span class="font-mono text-base font-extrabold leading-tight" style="color: #FBBF24;">#${escapeHTML(part.code)}</span>
               </div>
               <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">${escapeHTML(part.icon || "🏷️")}</span>
@@ -829,7 +921,7 @@
                   <span>${escapeHTML(part.icon || "🏷️")}</span>
                   <span>${escapeHTML(part.category)}</span>
                 </span>
-                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold" style="color: #FF6533;">SHOPEE</span>
               </div>
 
               <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
@@ -840,6 +932,7 @@
 
               <div class="mt-3.5">
                 <a href="${escapeHTML(part.url)}" target="_blank" rel="noopener noreferrer"
+                   style="background: linear-gradient(135deg, #FF6533 0%, #EE4D2D 100%); color: #ffffff; box-shadow: 0 6px 18px -4px rgba(238, 77, 45, 0.6);"
                    class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
@@ -855,34 +948,26 @@
       updateScrollClip();
     }
 
+    // Potong kartu secara presisi tepat di batas bawah search bar agar tidak pernah menembus
     function updateScrollClip() {
       const searchBar = document.getElementById("sticky-search-bar");
       if (!searchBar) return;
       const barRect = searchBar.getBoundingClientRect();
-      // Hanya aktifkan saat search bar sudah menempel di atas (scroll melewati header)
-      const isSticky = barRect.top <= 4;
-      const cutoff = barRect.bottom - 6;
+      const cutoff = barRect.bottom + 2;
 
       document.querySelectorAll(".part-card").forEach(card => {
-        if (!isSticky) {
-          card.style.opacity = "";
-          card.style.visibility = "";
-          card.style.pointerEvents = "";
-          return;
-        }
         const rect = card.getBoundingClientRect();
         if (rect.bottom <= cutoff) {
-          card.style.opacity = "0";
+          card.style.clipPath = "inset(100% 0 0 0)";
           card.style.visibility = "hidden";
           card.style.pointerEvents = "none";
         } else if (rect.top < cutoff) {
-          const visibleHeight = rect.bottom - cutoff;
-          const ratio = Math.max(0, Math.min(1, visibleHeight / Math.min(rect.height, 90)));
-          card.style.opacity = ratio.toFixed(2);
-          card.style.visibility = ratio < 0.05 ? "hidden" : "visible";
-          card.style.pointerEvents = ratio < 0.4 ? "none" : "";
+          const clipTop = Math.ceil(cutoff - rect.top);
+          card.style.clipPath = `inset(${clipTop}px 0 0 0 round 1rem)`;
+          card.style.visibility = "visible";
+          card.style.pointerEvents = clipTop > rect.height * 0.5 ? "none" : "";
         } else {
-          card.style.opacity = "";
+          card.style.clipPath = "";
           card.style.visibility = "";
           card.style.pointerEvents = "";
         }
@@ -935,7 +1020,8 @@
               <div class="flex items-center gap-1.5">
                 <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
                 <input type="text" value="${escapeHTML(part.code)}" onchange="updatePart(${idx}, 'code', this.value)"
-                       class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500" />
+                       style="color: #FBBF24;"
+                       class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold outline-none focus:border-amber-500" />
                 <input type="text" value="${escapeHTML(part.icon || '🏷️')}" maxlength="6" onchange="updatePart(${idx}, 'icon', this.value)"
                        class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500" />
                 <select onchange="updatePart(${idx}, 'category', this.value)"
@@ -957,7 +1043,8 @@
             <input type="text" value="${escapeHTML(part.note || '')}" placeholder="Catatan singkat" onchange="updatePart(${idx}, 'note', this.value)"
                    class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500" />
             <input type="url" value="${escapeHTML(part.url)}" placeholder="https://s.shopee.co.id/..." onchange="updatePart(${idx}, 'url', this.value)"
-                   class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500" />
+                   style="color: #FB923C;"
+                   class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono outline-none focus:border-amber-500" />
           </div>
         `;
       }).join("");
@@ -1029,19 +1116,28 @@
       const docClone = document.documentElement.cloneNode(true);
       docClone.removeAttribute("style");
 
-      // Hapus seluruh skrip injeksi eksternal & style generated Tailwind runtime
       docClone.querySelectorAll("[data-bard-client-injected], script:not(#catalog-script):not([src*='tailwindcss'])").forEach(el => el.remove());
       docClone.querySelectorAll("style").forEach(st => {
         if (st.textContent.includes("--tw-border-spacing-x")) st.remove();
       });
 
-      // Reset tampilan modal & toast agar tertutup saat file dibuka
       const modal = docClone.querySelector("#edit-modal");
       if (modal) modal.classList.add("hidden");
+      const floatingBar = docClone.querySelector("#admin-floating-bar");
+      if (floatingBar) {
+        floatingBar.classList.add("hidden");
+        floatingBar.classList.remove("flex");
+      }
+      const avatarOverlay = docClone.querySelector("#header-avatar-overlay");
+      if (avatarOverlay) {
+        avatarOverlay.classList.add("hidden");
+        avatarOverlay.classList.remove("flex");
+      }
+      const avatarInput = docClone.querySelector("#header-avatar-file");
+      if (avatarInput) avatarInput.classList.add("hidden");
       const toast = docClone.querySelector("#toast");
       if (toast) toast.classList.add("opacity-0");
 
-      // Tanamkan data terbaru langsung ke dalam script utama
       const scriptEl = docClone.querySelector("#catalog-script");
       if (scriptEl) {
         scriptEl.textContent = scriptEl.textContent
@@ -1090,8 +1186,8 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       loadData();
+      initAdminVisibility();
 
-      // Render preset ikon di form tambah
       const presetWrap = document.getElementById("new-icon-presets");
       if (presetWrap) {
         presetWrap.innerHTML = ICON_PRESETS.map(ic =>
@@ -1106,7 +1202,6 @@
 
       refreshAll();
 
-      // Search & Clear
       const searchInput = document.getElementById("search-input");
       const clearBtn = document.getElementById("clear-search");
       searchInput.addEventListener("input", e => {
@@ -1130,7 +1225,6 @@
         renderParts();
       });
 
-      // Modal Toggle
       const editModal = document.getElementById("edit-modal");
       document.getElementById("toggle-edit-modal").addEventListener("click", () => {
         document.getElementById("edit-profile-title").value = profileData.title;
@@ -1145,7 +1239,6 @@
         editModal.classList.add("hidden");
       });
 
-      // Profile Live Inputs
       document.getElementById("edit-profile-title").addEventListener("input", e => {
         profileData.title = e.target.value;
         saveData();
@@ -1167,7 +1260,6 @@
         renderProfile();
       });
 
-      // Avatar Upload & URL
       document.querySelectorAll(".avatar-file-input").forEach(inp => {
         inp.addEventListener("change", e => {
           if (e.target.files && e.target.files[0]) handleAvatarFile(e.target.files[0]);
@@ -1190,7 +1282,6 @@
         showToast("Avatar dikembalikan ke ilustrasi bawaan.");
       });
 
-      // Add Category
       document.getElementById("add-category-btn").addEventListener("click", () => {
         const inp = document.getElementById("new-category-input");
         const val = inp.value.trim();
@@ -1203,7 +1294,6 @@
         }
       });
 
-      // Add New Part
       document.getElementById("add-part-btn").addEventListener("click", () => {
         const code = document.getElementById("new-code").value.replace(/^#/, "").trim() || String(partsData.length + 1).padStart(2, "0");
         const category = document.getElementById("new-category").value;
@@ -1228,7 +1318,6 @@
         showToast("Part baru berhasil ditambahkan!");
       });
 
-      // Auto Renumber
       document.getElementById("auto-renumber-btn").addEventListener("click", () => {
         partsData.forEach((p, idx) => {
           p.code = String(idx + 1).padStart(2, "0");
@@ -1238,7 +1327,6 @@
         showToast("Nomor kode diurutkan ulang!");
       });
 
-      // Reset Default
       document.getElementById("reset-default-btn").addEventListener("click", () => {
         localStorage.removeItem(STORAGE_KEY);
         profileData = { ...DEFAULT_PROFILE };
@@ -1248,11 +1336,9 @@
         showToast("Katalog dikembalikan ke pengaturan awal.");
       });
 
-      // Download & Copy Clean HTML
       document.getElementById("download-html-btn").addEventListener("click", downloadIndexHTML);
       document.getElementById("copy-html-btn").addEventListener("click", copyCleanHTML);
 
-      // Hide cards cleanly before they pass behind the transparent search bar
       window.addEventListener("scroll", updateScrollClip, { passive: true });
       window.addEventListener("resize", updateScrollClip, { passive: true });
     });
