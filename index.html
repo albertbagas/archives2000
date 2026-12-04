@@ -13,20 +13,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
 
-  <!-- Tailwind Configuration -->
-  
-
   <style>
-    /* Custom subtle carbon grid & scrollbar */
     body {
+      font-family: 'Inter', sans-serif;
       background-color: #0d0f12;
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.09) 0%, transparent 45%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
       background-size: 100% 100%, 24px 24px, 24px 24px;
       color: #F3F4F6;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
     }
 
     /* Hide scrollbar for horizontal category pills */
@@ -40,7 +41,17 @@
 
     /* Retro JDM Badge Glow */
     .jdm-glow {
-      box-shadow: 0 0 20px -5px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 0 20px -5px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Shopee Orange Button Styling (Guaranteed Render) */
+    .btn-shopee {
+      background: linear-gradient(135deg, #FF6533 0%, #EE4D2D 100%);
+      box-shadow: 0 6px 18px -4px rgba(238, 77, 45, 0.55);
+    }
+    .btn-shopee:hover {
+      background: linear-gradient(135deg, #ff774a 0%, #f55838 100%);
+      box-shadow: 0 8px 22px -4px rgba(238, 77, 45, 0.75);
     }
 
     /* Drag and drop highlight */
@@ -48,47 +59,53 @@
       border-color: #F59E0B !important;
       background-color: rgba(245, 158, 11, 0.08) !important;
     }
+
+    /* Smooth card hide transition when passing behind transparent sticky search bar */
+    .part-card {
+      transition: opacity 0.14s ease-out, transform 0.14s ease-out, border-color 0.2s ease, background-color 0.2s ease;
+      will-change: opacity, transform;
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-jdm-amber selection:text-carbon-900 pb-24">
+<body class="min-h-screen antialiased selection:bg-amber-500 selection:text-zinc-950 pb-24">
 
   <!-- Top Retro JDM Accent Stripe -->
-  <div class="w-full h-1.5 bg-gradient-to-r from-jdm-amber via-jdm-red to-jdm-shopee"></div>
+  <div class="w-full h-1.5" style="background: linear-gradient(90deg, #F59E0B 0%, #EF4444 50%, #EE4D2D 100%);"></div>
 
   <!-- Main Container (Mobile-First Optimal Width) -->
   <main class="max-w-lg mx-auto px-4 pt-6 sm:pt-8">
 
     <!-- ================= HEADER PROFIL ================= -->
-    <header class="bg-carbon-800/95 backdrop-blur-md border border-carbon-700 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+    <header class="bg-[#161a20]/95 backdrop-blur-md border border-[#252b36] rounded-2xl p-5 shadow-xl relative overflow-hidden">
       <!-- Subtle Retro Corner Tag -->
-      <div class="absolute top-0 right-0 bg-carbon-700/80 border-b border-l border-carbon-600 px-2.5 py-1 rounded-bl-xl">
-        <span class="font-mono text-[10px] tracking-widest uppercase text-jdm-amber font-bold">SPEC // 90s JDM</span>
+      <div class="absolute top-0 right-0 bg-[#21262f]/90 border-b border-l border-[#303642] px-2.5 py-1 rounded-bl-xl">
+        <span class="font-mono text-[10px] tracking-widest uppercase text-amber-400 font-bold">SPEC // 90s JDM</span>
       </div>
 
       <div class="flex items-center gap-4">
         <!-- Avatar / Profile Photo -->
         <div class="relative shrink-0">
-          <div id="header-avatar-trigger" title="Klik atau tarik foto ke sini untuk mengganti foto profil" class="group relative block w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-carbon-700 to-carbon-900 border-2 border-jdm-amber/80 hover:border-jdm-red p-0.5 overflow-hidden jdm-glow transition cursor-pointer">
+          <div id="header-avatar-trigger" title="Klik atau tarik foto ke sini untuk mengganti foto profil" class="group relative block w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-900 border-2 border-amber-500/80 hover:border-red-500 p-0.5 overflow-hidden jdm-glow transition cursor-pointer">
             <img id="profile-avatar-img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2235%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233a291a%22%2F%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%231e1713%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d0f12%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22skin%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d59568%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b9784e%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22lens%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236e3a2d%22%20stop-opacity%3D%220.88%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%233b221e%22%20stop-opacity%3D%220.94%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22frame%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231b1817%22%2F%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%2333231a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238c4f2b%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22url(%23bg)%22%2F%3E%3Cpath%20d%3D%22M22%20240%20C32%20196%2C%2072%20184%2C%20120%20184%20C168%20184%2C%20208%20196%2C%20218%20240%20Z%22%20fill%3D%22%23b7c0cb%22%2F%3E%3Cpath%20d%3D%22M78%20186%20Q120%20212%20162%20186%20L152%20178%20Q120%20198%2088%20178%20Z%22%20fill%3D%22%23949fab%22%2F%3E%3Cpath%20d%3D%22M92%20152%20L92%20192%20Q120%20206%20148%20192%20L148%20152%20Z%22%20fill%3D%22%23b5744a%22%2F%3E%3Cpath%20d%3D%22M68%2092%20C68%2054%2C%20172%2054%2C%20172%2092%20C174%20138%2C%20152%20172%2C%20120%20174%20C88%20172%2C%2066%20138%2C%2068%2092%20Z%22%20fill%3D%22url(%23skin)%22%2F%3E%3Cpath%20d%3D%22M64%2094%20C56%2054%2C%2082%2026%2C%20122%2026%20C162%2026%2C%20184%2052%2C%20176%2094%20C172%2072%2C%20156%2058%2C%20120%2058%20C86%2058%2C%2070%2072%2C%2064%2094%20Z%22%20fill%3D%22%231e1815%22%2F%3E%3Cpath%20d%3D%22M74%2044%20Q102%2024%20134%2030%20Q158%2028%20170%2048%20Q144%2040%20116%2044%20Q90%2042%2074%2044%20Z%22%20fill%3D%22%233a2c22%22%20opacity%3D%220.65%22%2F%3E%3Cpath%20d%3D%22M77%2092%20Q94%2084%20111%2091%22%20fill%3D%22none%22%20stroke%3D%22%231d1714%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M129%2091%20Q146%2084%20163%2092%22%20fill%3D%22none%22%20stroke%3D%22%231d1714%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%22106%22%20rx%3D%227%22%20ry%3D%224.5%22%20fill%3D%22%231d1512%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%22105%22%20r%3D%221.6%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.8%22%2F%3E%3Cellipse%20cx%3D%22145%22%20cy%3D%22106%22%20rx%3D%227%22%20ry%3D%224.5%22%20fill%3D%22%231d1512%22%2F%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%22105%22%20r%3D%221.6%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2295%22%20width%3D%2241%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23lens)%22%20stroke%3D%22url(%23frame)%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22125%22%20y%3D%2295%22%20width%3D%2241%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23lens)%22%20stroke%3D%22url(%23frame)%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M115%20103%20Q120%20100%20125%20103%22%20fill%3D%22none%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2266%22%20y1%3D%22101%22%20x2%3D%2274%22%20y2%3D%22102%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22166%22%20y1%3D%22102%22%20x2%3D%22174%22%20y2%3D%22101%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M80%2099%20L92%2099%20L84%20117%20L78%20117%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cpath%20d%3D%22M131%2099%20L143%2099%20L135%20117%20L129%20117%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cpath%20d%3D%22M120%20106%20L116%20128%20Q120%20132%20125%20128%22%20fill%3D%22none%22%20stroke%3D%22%239b5c37%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M105%20145%20Q120%20139%20135%20145%20Q120%20148%20105%20145%20Z%22%20fill%3D%22%23a85948%22%2F%3E%3Cpath%20d%3D%22M106%20146%20Q120%20156%20134%20146%20Q120%20151%20106%20146%20Z%22%20fill%3D%22%23c76e5c%22%2F%3E%3C%2Fsvg%3E" alt="alberttt | archives 2000 profile" style="object-position: center 20%;" class="w-full h-full object-cover rounded-full pointer-events-none">
             <!-- Hover Upload Badge Overlay -->
             <div class="absolute inset-0 bg-black/65 group-hover:opacity-100 flex flex-col items-center justify-center rounded-full transition-opacity pointer-events-none opacity-0">
               <span class="text-sm leading-none">📷</span>
-              <span class="font-mono text-[9px] font-bold text-jdm-amber mt-0.5 tracking-tight">Ganti Foto</span>
+              <span class="font-mono text-[9px] font-bold text-amber-400 mt-0.5 tracking-tight">Ganti Foto</span>
             </div>
             <input type="file" id="header-avatar-file" accept="image/*" aria-label="Upload Foto Profil" class="avatar-file-input absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
           </div>
           <!-- Online / Active Dot -->
           <span class="absolute bottom-0 right-0 flex h-4 w-4 pointer-events-none">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-carbon-800"></span>
+            <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-[#161a20]"></span>
           </span>
         </div>
 
         <!-- Title & Handle Badge -->
         <div class="flex-1 min-w-0">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-jdm-amber/10 border border-jdm-amber/30 mb-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-jdm-red"></span>
-            <span id="profile-handle-badge" class="font-mono text-[11px] font-semibold text-jdm-amber truncate">@albertbagas.15 • SPEC 90s</span>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+            <span id="profile-handle-badge" class="font-mono text-[11px] font-semibold text-amber-400 truncate">@albertbagas.15 • SPEC 90s</span>
           </div>
           <h1 id="profile-brand-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">alberttt | archives 2000</h1>
           <p id="profile-subtitle" class="font-mono text-[11px] text-gray-400 mt-0.5 truncate">@albertbagas.15 • Suzuki Escudo Nomade 2000 &amp; Honda Jazz RS</p>
@@ -99,9 +116,9 @@
       <p id="profile-bio-text" class="mt-3.5 text-sm text-gray-300 leading-relaxed">Kumpulan parts, audio setup, dan printilan restorasi Suzuki Escudo Nomade 2000 build logs. Cek sesuai nomor episode atau kategori di bawah.</p>
 
       <!-- Social & Quick Action Row -->
-      <div class="mt-4 pt-3.5 border-t border-carbon-700/80 flex items-center justify-between gap-2">
-        <a id="profile-tiktok-link" href="https://www.tiktok.com/@albertbagas.15" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-carbon-900 hover:bg-carbon-700 border border-carbon-600 text-xs font-semibold text-white transition active:scale-95">
-          <svg class="w-4 h-4 text-jdm-amber" fill="currentColor" viewBox="0 0 24 24">
+      <div class="mt-4 pt-3.5 border-t border-[#252b36] flex items-center justify-between gap-2">
+        <a id="profile-tiktok-link" href="https://www.tiktok.com/@albertbagas.15" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0d0f12] hover:bg-[#21262f] border border-[#303642] text-xs font-semibold text-white transition active:scale-95">
+          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
           </svg>
           <span id="profile-tiktok-label">TikTok @albertbagas.15</span>
@@ -109,13 +126,13 @@
         </a>
 
         <div class="text-right font-mono text-[11px] text-gray-400">
-          <span id="total-parts-count" class="text-jdm-amber font-bold">4</span> PARTS TERDAFTAR
+          <span id="total-parts-count" class="text-amber-400 font-bold">4</span> PARTS TERDAFTAR
         </div>
       </div>
     </header>
 
     <!-- ================= SEARCH & FILTER ================= -->
-    <section class="mt-5 space-y-3 sticky top-2 z-20 bg-carbon-900/90 backdrop-blur-md py-2 -mx-1 px-1 rounded-2xl">
+    <section id="sticky-search-bar" class="mt-4 space-y-3 sticky top-0 z-20 pt-3 pb-2 bg-transparent">
       <!-- Search Input -->
       <div class="relative">
         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -123,7 +140,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
         </div>
-        <input type="text" id="search-input" placeholder="Cari nama part atau nomor kode, misal: 01, lampu, stir..." class="w-full pl-10 pr-9 py-3 bg-carbon-800 border border-carbon-700 focus:border-jdm-amber focus:ring-1 focus:ring-jdm-amber rounded-xl text-sm text-white placeholder-gray-400 outline-none transition">
+        <input type="text" id="search-input" placeholder="Cari nama part atau nomor kode, misal: 01, lampu, stir..." class="w-full pl-10 pr-9 py-3 bg-[#161a20] border border-[#252b36] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-xl text-sm text-white placeholder-gray-400 outline-none transition">
         <button id="clear-search" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white" title="Hapus pencarian">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -132,20 +149,20 @@
       </div>
 
       <!-- Category Filter Pills -->
-      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"><button type="button" data-category="Semua" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-jdm-amber text-carbon-900 shadow-md">Semua</button><button type="button" data-category="Audio &amp; Elektrikal" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-carbon-800 text-gray-300 border border-carbon-700 hover:border-carbon-600">Audio &amp; Elektrikal</button><button type="button" data-category="Eksterior &amp; Aksesoris" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-carbon-800 text-gray-300 border border-carbon-700 hover:border-carbon-600">Eksterior &amp; Aksesoris</button><button type="button" data-category="Interior" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-carbon-800 text-gray-300 border border-carbon-700 hover:border-carbon-600">Interior</button><button type="button" data-category="Mesin" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-carbon-800 text-gray-300 border border-carbon-700 hover:border-carbon-600">Mesin</button><button type="button" data-category="Perawatan &amp; DIY" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-carbon-800 text-gray-300 border border-carbon-700 hover:border-carbon-600">Perawatan &amp; DIY</button></div>
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"><button type="button" data-category="Semua" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-amber-500 text-zinc-950 shadow-md">Semua</button><button type="button" data-category="Audio &amp; Elektrikal" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Audio &amp; Elektrikal</button><button type="button" data-category="Eksterior &amp; Aksesoris" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Eksterior &amp; Aksesoris</button><button type="button" data-category="Interior" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Interior</button><button type="button" data-category="Mesin" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Mesin</button><button type="button" data-category="Perawatan &amp; DIY" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]">Perawatan &amp; DIY</button></div>
     </section>
 
     <!-- ================= DAFTAR PRODUK / PARTS ================= -->
     <section id="parts-container" class="mt-4 space-y-3.5">
-        <article class="group bg-carbon-800/95 hover:bg-carbon-800 border border-carbon-700 hover:border-jdm-amber/50 rounded-2xl p-4 transition-all duration-200 shadow-lg">
+        <article class="part-card group bg-[#161a20]/95 hover:bg-[#1a1f26] border border-[#252b36] hover:border-amber-500/50 rounded-2xl p-4 shadow-lg" style="">
           <div class="flex items-start gap-3.5">
             <!-- Kode Nomor Badge & Customizable Icon -->
             <div class="shrink-0 flex flex-col items-center gap-1.5">
-              <div class="w-12 h-12 rounded-xl bg-carbon-900 border border-carbon-700 group-hover:border-jdm-amber/40 flex flex-col items-center justify-center transition">
+              <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-jdm-amber leading-tight">#01</span>
+                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#01</span>
               </div>
-              <div class="w-9 h-8 rounded-lg bg-carbon-900/90 flex items-center justify-center border border-carbon-700/80 group-hover:border-jdm-amber/40 shadow-inner transition">
+              <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">🏷️</span>
               </div>
             </div>
@@ -153,21 +170,21 @@
             <!-- Content Info -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-carbon-900 border border-carbon-700 text-[10px] font-semibold text-gray-300">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0d0f12] border border-[#252b36] text-[10px] font-semibold text-gray-300">
                   <span>🏷️</span>
                   <span>Eksterior &amp; Aksesoris</span>
                 </span>
-                <span class="font-mono text-[10px] text-gray-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
               </div>
 
-              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-jdm-amber transition">
+              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
                 Talang Air Kalcer
               </h2>
 
               <p class="mt-1 text-xs text-gray-400 leading-relaxed">Talang air silver buat Suzuki VES.</p>
 
               <div class="mt-3.5">
-                <a href="https://s.shopee.co.id/4VesDHUt5A" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-jdm-orange to-jdm-shopee hover:brightness-110 text-white font-bold text-xs tracking-wide shadow-md shadow-orange-950/50 transition active:scale-[0.98]">
+                <a href="https://s.shopee.co.id/4VesDHUt5A" target="_blank" rel="noopener noreferrer" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                   </svg>
@@ -178,15 +195,15 @@
           </div>
         </article>
       
-        <article class="group bg-carbon-800/95 hover:bg-carbon-800 border border-carbon-700 hover:border-jdm-amber/50 rounded-2xl p-4 transition-all duration-200 shadow-lg">
+        <article class="part-card group bg-[#161a20]/95 hover:bg-[#1a1f26] border border-[#252b36] hover:border-amber-500/50 rounded-2xl p-4 shadow-lg" style="">
           <div class="flex items-start gap-3.5">
             <!-- Kode Nomor Badge & Customizable Icon -->
             <div class="shrink-0 flex flex-col items-center gap-1.5">
-              <div class="w-12 h-12 rounded-xl bg-carbon-900 border border-carbon-700 group-hover:border-jdm-amber/40 flex flex-col items-center justify-center transition">
+              <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-jdm-amber leading-tight">#02</span>
+                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#02</span>
               </div>
-              <div class="w-9 h-8 rounded-lg bg-carbon-900/90 flex items-center justify-center border border-carbon-700/80 group-hover:border-jdm-amber/40 shadow-inner transition">
+              <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">💡</span>
               </div>
             </div>
@@ -194,21 +211,21 @@
             <!-- Content Info -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-carbon-900 border border-carbon-700 text-[10px] font-semibold text-gray-300">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0d0f12] border border-[#252b36] text-[10px] font-semibold text-gray-300">
                   <span>💡</span>
                   <span>Eksterior &amp; Aksesoris</span>
                 </span>
-                <span class="font-mono text-[10px] text-gray-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
               </div>
 
-              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-jdm-amber transition">
+              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
                 Lampu Utama H4 Terang
               </h2>
 
               <p class="mt-1 text-xs text-gray-400 leading-relaxed">Lampu utama terang PnP dan OEM look.</p>
 
               <div class="mt-3.5">
-                <a href="https://s.shopee.co.id/8KramNWKyz" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-jdm-orange to-jdm-shopee hover:brightness-110 text-white font-bold text-xs tracking-wide shadow-md shadow-orange-950/50 transition active:scale-[0.98]">
+                <a href="https://s.shopee.co.id/8KramNWKyz" target="_blank" rel="noopener noreferrer" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                   </svg>
@@ -219,15 +236,15 @@
           </div>
         </article>
       
-        <article class="group bg-carbon-800/95 hover:bg-carbon-800 border border-carbon-700 hover:border-jdm-amber/50 rounded-2xl p-4 transition-all duration-200 shadow-lg">
+        <article class="part-card group bg-[#161a20]/95 hover:bg-[#1a1f26] border border-[#252b36] hover:border-amber-500/50 rounded-2xl p-4 shadow-lg">
           <div class="flex items-start gap-3.5">
             <!-- Kode Nomor Badge & Customizable Icon -->
             <div class="shrink-0 flex flex-col items-center gap-1.5">
-              <div class="w-12 h-12 rounded-xl bg-carbon-900 border border-carbon-700 group-hover:border-jdm-amber/40 flex flex-col items-center justify-center transition">
+              <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-jdm-amber leading-tight">#03</span>
+                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#03</span>
               </div>
-              <div class="w-9 h-8 rounded-lg bg-carbon-900/90 flex items-center justify-center border border-carbon-700/80 group-hover:border-jdm-amber/40 shadow-inner transition">
+              <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">💡</span>
               </div>
             </div>
@@ -235,21 +252,21 @@
             <!-- Content Info -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-carbon-900 border border-carbon-700 text-[10px] font-semibold text-gray-300">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0d0f12] border border-[#252b36] text-[10px] font-semibold text-gray-300">
                   <span>💡</span>
                   <span>Eksterior &amp; Aksesoris</span>
                 </span>
-                <span class="font-mono text-[10px] text-gray-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
               </div>
 
-              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-jdm-amber transition">
+              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
                 Lampu Tembak Kuning Putih
               </h2>
 
               <p class="mt-1 text-xs text-gray-400 leading-relaxed">Lampu tembak buat maksimalin penerangan.</p>
 
               <div class="mt-3.5">
-                <a href="https://s.shopee.co.id/3qPBQFWdMq" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-jdm-orange to-jdm-shopee hover:brightness-110 text-white font-bold text-xs tracking-wide shadow-md shadow-orange-950/50 transition active:scale-[0.98]">
+                <a href="https://s.shopee.co.id/3qPBQFWdMq" target="_blank" rel="noopener noreferrer" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                   </svg>
@@ -260,15 +277,15 @@
           </div>
         </article>
       
-        <article class="group bg-carbon-800/95 hover:bg-carbon-800 border border-carbon-700 hover:border-jdm-amber/50 rounded-2xl p-4 transition-all duration-200 shadow-lg">
+        <article class="part-card group bg-[#161a20]/95 hover:bg-[#1a1f26] border border-[#252b36] hover:border-amber-500/50 rounded-2xl p-4 shadow-lg">
           <div class="flex items-start gap-3.5">
             <!-- Kode Nomor Badge & Customizable Icon -->
             <div class="shrink-0 flex flex-col items-center gap-1.5">
-              <div class="w-12 h-12 rounded-xl bg-carbon-900 border border-carbon-700 group-hover:border-jdm-amber/40 flex flex-col items-center justify-center transition">
+              <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-jdm-amber leading-tight">#04</span>
+                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#04</span>
               </div>
-              <div class="w-9 h-8 rounded-lg bg-carbon-900/90 flex items-center justify-center border border-carbon-700/80 group-hover:border-jdm-amber/40 shadow-inner transition">
+              <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">💺</span>
               </div>
             </div>
@@ -276,21 +293,21 @@
             <!-- Content Info -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-carbon-900 border border-carbon-700 text-[10px] font-semibold text-gray-300">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0d0f12] border border-[#252b36] text-[10px] font-semibold text-gray-300">
                   <span>💺</span>
                   <span>Interior</span>
                 </span>
-                <span class="font-mono text-[10px] text-gray-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
               </div>
 
-              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-jdm-amber transition">
+              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
                 Stir Ganteng Kalcer
               </h2>
 
               <p class="mt-1 text-xs text-gray-400 leading-relaxed">Stir nyaman tapi ganteng, belum termasuk bosskit.</p>
 
               <div class="mt-3.5">
-                <a href="https://s.shopee.co.id/8pnrNOeSAG" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-jdm-orange to-jdm-shopee hover:brightness-110 text-white font-bold text-xs tracking-wide shadow-md shadow-orange-950/50 transition active:scale-[0.98]">
+                <a href="https://s.shopee.co.id/8pnrNOeSAG" target="_blank" rel="noopener noreferrer" class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                   </svg>
@@ -303,21 +320,21 @@
       </section>
 
     <!-- Empty Search State -->
-    <div id="empty-state" class="hidden mt-8 bg-carbon-800/60 border border-carbon-700 rounded-2xl p-8 text-center">
-      <div class="w-12 h-12 rounded-xl bg-carbon-700/60 text-jdm-amber flex items-center justify-center mx-auto mb-3 font-mono font-bold text-lg">
+    <div id="empty-state" class="hidden mt-8 bg-[#161a20]/80 border border-[#252b36] rounded-2xl p-8 text-center">
+      <div class="w-12 h-12 rounded-xl bg-[#21262f] text-amber-400 flex items-center justify-center mx-auto mb-3 font-mono font-bold text-lg">
         404
       </div>
       <h3 class="text-base font-bold text-white">Part tidak ditemukan</h3>
-      <p class="text-xs text-gray-400 mt-1">Coba cari dengan kata kunci lain atau ketik nomor kode seperti <span class="font-mono text-jdm-amber">01</span>, <span class="font-mono text-jdm-amber">02</span>.</p>
-      <button id="reset-filter-btn" class="mt-4 px-4 py-2 rounded-xl bg-carbon-700 hover:bg-carbon-600 text-xs font-semibold text-white transition">
+      <p class="text-xs text-gray-400 mt-1">Coba cari dengan kata kunci lain atau ketik nomor kode seperti <span class="font-mono text-amber-400">01</span>, <span class="font-mono text-amber-400">02</span>.</p>
+      <button id="reset-filter-btn" class="mt-4 px-4 py-2 rounded-xl bg-[#21262f] hover:bg-[#303642] text-xs font-semibold text-white transition">
         Tampilkan Semua Parts
       </button>
     </div>
 
     <!-- ================= FOOTER & AFFILIATE DISCLOSURE ================= -->
-    <footer class="mt-10 pt-6 border-t border-carbon-800 text-center space-y-2">
+    <footer class="mt-10 pt-6 border-t border-[#1e232c] text-center space-y-2">
       <p class="text-[11px] text-gray-400 leading-relaxed max-w-sm mx-auto">
-        <span class="text-jdm-amber font-semibold">Info Affiliate:</span> Beberapa tautan di atas adalah link Shopee Affiliate. Harga tetap sama untukmu, namun membantu mendukung konten restorasi &amp; oprek garasi kami.
+        <span class="text-amber-400 font-semibold">Info Affiliate:</span> Beberapa tautan di atas adalah link Shopee Affiliate. Harga tetap sama untukmu, namun membantu mendukung konten restorasi &amp; oprek garasi kami.
       </p>
       <p class="font-mono text-[11px] text-gray-500">
         BUILT FOR GARAGE LOG • <span id="footer-handle">@albertbagas.15</span>
@@ -328,7 +345,7 @@
 
   <!-- ================= FLOATING ADMIN / EDIT BUTTON ================= -->
   <div class="fixed bottom-4 right-4 z-30 flex items-center gap-2">
-    <button id="toggle-edit-modal" class="flex items-center gap-2 px-4 py-3 rounded-2xl bg-carbon-800/95 hover:bg-carbon-700 text-gray-200 border border-carbon-600 shadow-2xl backdrop-blur-md text-xs font-semibold transition active:scale-95">
+    <button id="toggle-edit-modal" class="flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#161a20]/95 hover:bg-[#21262f] text-gray-200 border border-[#303642] shadow-2xl backdrop-blur-md text-xs font-semibold transition active:scale-95">
       <span>⚙️</span>
       <span>Edit Katalog</span>
     </button>
@@ -336,18 +353,18 @@
 
   <!-- ================= MODAL ADMIN / EDIT KATALOG ================= -->
   <div id="edit-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
-    <div class="bg-carbon-800 border border-carbon-700 w-full max-w-lg max-h-[90vh] rounded-t-3xl sm:rounded-2xl flex flex-col shadow-2xl overflow-hidden">
+    <div class="bg-[#161a20] border border-[#252b36] w-full max-w-lg max-h-[90vh] rounded-t-3xl sm:rounded-2xl flex flex-col shadow-2xl overflow-hidden">
       
       <!-- Modal Header -->
-      <div class="px-5 py-4 bg-carbon-900 border-b border-carbon-700 flex items-center justify-between">
+      <div class="px-5 py-4 bg-[#0d0f12] border-b border-[#252b36] flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-white flex items-center gap-2">
             <span>⚙️ Kelola Katalog Parts</span>
-            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-jdm-amber/20 text-jdm-amber">ADMIN MODE</span>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">ADMIN MODE</span>
           </h2>
           <p class="text-[11px] text-gray-400 mt-0.5">Edit nama produk, catatan, atau tambah link Shopee baru.</p>
         </div>
-        <button id="close-edit-modal" class="p-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-gray-400 hover:text-white transition">
+        <button id="close-edit-modal" class="p-2 rounded-xl bg-[#161a20] hover:bg-[#21262f] text-gray-400 hover:text-white transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
@@ -358,9 +375,9 @@
       <div class="p-5 overflow-y-auto space-y-5 flex-1">
         
         <!-- Export & Reset Bar -->
-        <div class="bg-carbon-900/90 border border-carbon-700 rounded-xl p-3.5 space-y-2.5">
+        <div class="bg-[#0d0f12]/90 border border-[#252b36] rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-jdm-amber">Siap Deploy ke GitHub Pages / Vercel?</span>
+            <span class="text-xs font-semibold text-amber-400">Siap Deploy ke GitHub Pages / Vercel?</span>
             <button id="reset-default-btn" class="text-[11px] text-red-400 hover:text-red-300 underline">Reset Default</button>
           </div>
           <p class="text-[11px] text-gray-400 leading-relaxed">
@@ -373,7 +390,7 @@
               </svg>
               <span>Download index.html</span>
             </button>
-            <button id="copy-html-btn" class="w-full py-2.5 px-4 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 text-gray-200 font-semibold text-xs flex items-center justify-center gap-2 transition active:scale-95">
+            <button id="copy-html-btn" class="w-full py-2.5 px-4 rounded-xl bg-[#161a20] hover:bg-[#21262f] border border-[#303642] text-gray-200 font-semibold text-xs flex items-center justify-center gap-2 transition active:scale-95">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
               </svg>
@@ -383,20 +400,20 @@
         </div>
 
         <!-- Edit Profil & Branding Section -->
-        <div class="bg-carbon-900/60 border border-carbon-700 rounded-xl p-4 space-y-3">
+        <div class="bg-[#0d0f12]/60 border border-[#252b36] rounded-xl p-4 space-y-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">🏷️ Edit Profil &amp; Branding</h3>
           
           <!-- Profile Photo Uploader & Live Preview -->
-          <div id="avatar-drop-zone" class="p-3 rounded-xl bg-carbon-800/80 border border-carbon-700 space-y-2.5 transition">
+          <div id="avatar-drop-zone" class="p-3 rounded-xl bg-[#161a20]/80 border border-[#252b36] space-y-2.5 transition">
             <div class="flex items-center gap-3.5">
-              <div class="w-14 h-14 rounded-full border-2 border-jdm-amber/70 overflow-hidden shrink-0 bg-carbon-900 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full border-2 border-amber-500/70 overflow-hidden shrink-0 bg-[#0d0f12] flex items-center justify-center">
                 <img id="edit-avatar-preview" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2235%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233a291a%22%2F%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%231e1713%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d0f12%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22skin%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d59568%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b9784e%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22lens%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236e3a2d%22%20stop-opacity%3D%220.88%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%233b221e%22%20stop-opacity%3D%220.94%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22frame%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231b1817%22%2F%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%2333231a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238c4f2b%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22url(%23bg)%22%2F%3E%3Cpath%20d%3D%22M22%20240%20C32%20196%2C%2072%20184%2C%20120%20184%20C168%20184%2C%20208%20196%2C%20218%20240%20Z%22%20fill%3D%22%23b7c0cb%22%2F%3E%3Cpath%20d%3D%22M78%20186%20Q120%20212%20162%20186%20L152%20178%20Q120%20198%2088%20178%20Z%22%20fill%3D%22%23949fab%22%2F%3E%3Cpath%20d%3D%22M92%20152%20L92%20192%20Q120%20206%20148%20192%20L148%20152%20Z%22%20fill%3D%22%23b5744a%22%2F%3E%3Cpath%20d%3D%22M68%2092%20C68%2054%2C%20172%2054%2C%20172%2092%20C174%20138%2C%20152%20172%2C%20120%20174%20C88%20172%2C%2066%20138%2C%2068%2092%20Z%22%20fill%3D%22url(%23skin)%22%2F%3E%3Cpath%20d%3D%22M64%2094%20C56%2054%2C%2082%2026%2C%20122%2026%20C162%2026%2C%20184%2052%2C%20176%2094%20C172%2072%2C%20156%2058%2C%20120%2058%20C86%2058%2C%2070%2072%2C%2064%2094%20Z%22%20fill%3D%22%231e1815%22%2F%3E%3Cpath%20d%3D%22M74%2044%20Q102%2024%20134%2030%20Q158%2028%20170%2048%20Q144%2040%20116%2044%20Q90%2042%2074%2044%20Z%22%20fill%3D%22%233a2c22%22%20opacity%3D%220.65%22%2F%3E%3Cpath%20d%3D%22M77%2092%20Q94%2084%20111%2091%22%20fill%3D%22none%22%20stroke%3D%22%231d1714%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M129%2091%20Q146%2084%20163%2092%22%20fill%3D%22none%22%20stroke%3D%22%231d1714%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%22106%22%20rx%3D%227%22%20ry%3D%224.5%22%20fill%3D%22%231d1512%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%22105%22%20r%3D%221.6%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.8%22%2F%3E%3Cellipse%20cx%3D%22145%22%20cy%3D%22106%22%20rx%3D%227%22%20ry%3D%224.5%22%20fill%3D%22%231d1512%22%2F%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%22105%22%20r%3D%221.6%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2295%22%20width%3D%2241%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23lens)%22%20stroke%3D%22url(%23frame)%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22125%22%20y%3D%2295%22%20width%3D%2241%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23lens)%22%20stroke%3D%22url(%23frame)%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M115%20103%20Q120%20100%20125%20103%22%20fill%3D%22none%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2266%22%20y1%3D%22101%22%20x2%3D%2274%22%20y2%3D%22102%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22166%22%20y1%3D%22102%22%20x2%3D%22174%22%20y2%3D%22101%22%20stroke%3D%22%231b1817%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M80%2099%20L92%2099%20L84%20117%20L78%20117%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cpath%20d%3D%22M131%2099%20L143%2099%20L135%20117%20L129%20117%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cpath%20d%3D%22M120%20106%20L116%20128%20Q120%20132%20125%20128%22%20fill%3D%22none%22%20stroke%3D%22%239b5c37%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M105%20145%20Q120%20139%20135%20145%20Q120%20148%20105%20145%20Z%22%20fill%3D%22%23a85948%22%2F%3E%3Cpath%20d%3D%22M106%20146%20Q120%20156%20134%20146%20Q120%20151%20106%20146%20Z%22%20fill%3D%22%23c76e5c%22%2F%3E%3C%2Fsvg%3E" alt="Preview Foto Profil" style="object-position: center 20%;" class="w-full h-full object-cover">
               </div>
               <div class="flex-1 min-w-0 space-y-1.5">
                 <label for="edit-avatar-file" class="block text-[11px] font-semibold text-gray-200">Foto Profil TikTok / Garasi</label>
                 <div class="flex flex-wrap items-center gap-2">
-                  <input type="file" id="edit-avatar-file" accept="image/*" class="avatar-file-input block w-full sm:w-auto max-w-full text-[11px] text-gray-300 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-jdm-amber file:text-carbon-900 hover:file:bg-amber-400 file:cursor-pointer cursor-pointer">
-                  <button type="button" id="reset-avatar-btn" class="px-2.5 py-1.5 rounded-lg bg-carbon-700 hover:bg-carbon-600 text-[11px] text-gray-300 transition">
+                  <input type="file" id="edit-avatar-file" accept="image/*" class="avatar-file-input block w-full sm:w-auto max-w-full text-[11px] text-gray-300 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-500 file:text-zinc-950 hover:file:bg-amber-400 file:cursor-pointer cursor-pointer">
+                  <button type="button" id="reset-avatar-btn" class="px-2.5 py-1.5 rounded-lg bg-[#21262f] hover:bg-[#303642] text-[11px] text-gray-300 transition">
                     Reset Avatar
                   </button>
                 </div>
@@ -404,61 +421,61 @@
             </div>
             <div>
               <label class="block text-[10px] text-gray-400 mb-1">Atau Tempel URL Gambar Profil (Opsional)</label>
-              <input type="url" id="edit-avatar-url" placeholder="https://..." class="w-full px-3 py-1.5 bg-carbon-900 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber">
+              <input type="url" id="edit-avatar-url" placeholder="https://..." class="w-full px-3 py-1.5 bg-[#0d0f12] border border-[#303642] rounded-lg text-xs font-mono text-white outline-none focus:border-amber-500">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="block text-[11px] text-gray-400 mb-1">Nama Brand / Judul</label>
-              <input type="text" id="edit-profile-title" class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
+              <input type="text" id="edit-profile-title" class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs text-white outline-none focus:border-amber-500">
             </div>
             <div>
               <label class="block text-[11px] text-gray-400 mb-1">Handle TikTok (tanpa @)</label>
-              <input type="text" id="edit-profile-handle" class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber">
+              <input type="text" id="edit-profile-handle" class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-mono text-white outline-none focus:border-amber-500">
             </div>
           </div>
           <div>
             <label class="block text-[11px] text-gray-400 mb-1">Subjudul Kendaraan / Garasi</label>
-            <input type="text" id="edit-profile-subtitle" class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
+            <input type="text" id="edit-profile-subtitle" class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs text-white outline-none focus:border-amber-500">
           </div>
           <div>
             <label class="block text-[11px] text-gray-400 mb-1">Bio Singkat</label>
-            <textarea id="edit-profile-bio" rows="2" class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber"></textarea>
+            <textarea id="edit-profile-bio" rows="2" class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs text-white outline-none focus:border-amber-500"></textarea>
           </div>
         </div>
 
         <!-- Manage Categories Section -->
-        <div class="bg-carbon-900/60 border border-carbon-700 rounded-xl p-4 space-y-3">
+        <div class="bg-[#0d0f12]/60 border border-[#252b36] rounded-xl p-4 space-y-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">🗂️ Kelola Kategori</h3>
           <div class="flex gap-2">
-            <input type="text" id="new-category-input" placeholder="Nama kategori baru, misal: Kaki-Kaki, Velg..." class="flex-1 px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-            <button id="add-category-btn" class="shrink-0 px-3.5 py-2 rounded-lg bg-jdm-amber hover:bg-amber-400 text-carbon-900 font-bold text-xs transition active:scale-95">
+            <input type="text" id="new-category-input" placeholder="Nama kategori baru, misal: Kaki-Kaki, Velg..." class="flex-1 px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs text-white outline-none focus:border-amber-500">
+            <button id="add-category-btn" class="shrink-0 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition active:scale-95">
               + Tambah
             </button>
           </div>
           <div id="admin-categories-list" class="flex flex-wrap gap-1.5 pt-1">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-carbon-800 border border-carbon-600 text-xs text-gray-200">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161a20] border border-[#303642] text-xs text-gray-200">
             <span>Audio &amp; Elektrikal</span>
             <button type="button" onclick="deleteCategory(0)" class="text-gray-400 hover:text-red-400 font-bold ml-0.5" title="Hapus kategori">×</button>
           </span>
         
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-carbon-800 border border-carbon-600 text-xs text-gray-200">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161a20] border border-[#303642] text-xs text-gray-200">
             <span>Eksterior &amp; Aksesoris</span>
             <button type="button" onclick="deleteCategory(1)" class="text-gray-400 hover:text-red-400 font-bold ml-0.5" title="Hapus kategori">×</button>
           </span>
         
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-carbon-800 border border-carbon-600 text-xs text-gray-200">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161a20] border border-[#303642] text-xs text-gray-200">
             <span>Interior</span>
             <button type="button" onclick="deleteCategory(2)" class="text-gray-400 hover:text-red-400 font-bold ml-0.5" title="Hapus kategori">×</button>
           </span>
         
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-carbon-800 border border-carbon-600 text-xs text-gray-200">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161a20] border border-[#303642] text-xs text-gray-200">
             <span>Mesin</span>
             <button type="button" onclick="deleteCategory(3)" class="text-gray-400 hover:text-red-400 font-bold ml-0.5" title="Hapus kategori">×</button>
           </span>
         
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-carbon-800 border border-carbon-600 text-xs text-gray-200">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161a20] border border-[#303642] text-xs text-gray-200">
             <span>Perawatan &amp; DIY</span>
             <button type="button" onclick="deleteCategory(4)" class="text-gray-400 hover:text-red-400 font-bold ml-0.5" title="Hapus kategori">×</button>
           </span>
@@ -466,39 +483,39 @@
         </div>
 
         <!-- Add New Part Form -->
-        <div class="bg-carbon-900/60 border border-carbon-700 rounded-xl p-4 space-y-3">
+        <div class="bg-[#0d0f12]/60 border border-[#252b36] rounded-xl p-4 space-y-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">+ Tambah Link Shopee Baru</h3>
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="block text-[11px] text-gray-400 mb-1">Kode (#)</label>
-              <input type="text" id="new-code" placeholder="05" class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber">
+              <input type="text" id="new-code" placeholder="05" class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-mono text-white outline-none focus:border-amber-500">
             </div>
             <div class="col-span-2">
               <label class="block text-[11px] text-gray-400 mb-1">Kategori</label>
-              <select id="new-category" class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber"><option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option></select>
+              <select id="new-category" class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs text-white outline-none focus:border-amber-500"><option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option></select>
             </div>
           </div>
           <div>
             <label class="block text-[11px] text-gray-400 mb-1">Ikon / Tanda Item</label>
             <div class="flex items-center gap-2 mb-1.5">
-              <input type="text" id="new-icon" value="🏷️" maxlength="6" placeholder="🎵 / JDM" class="w-20 px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-center text-sm font-bold text-jdm-amber outline-none focus:border-jdm-amber">
+              <input type="text" id="new-icon" value="🏷️" maxlength="6" placeholder="🎵 / JDM" class="w-20 px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-center text-sm font-bold text-amber-400 outline-none focus:border-amber-500">
               <span class="text-[10px] text-gray-400">Ketik emoji/teks singkat atau pilih cepat:</span>
             </div>
-            <div id="new-icon-presets" class="flex flex-wrap gap-1.5"><button type="button" data-icon="🎵" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">🎵</button><button type="button" data-icon="🔊" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">🔊</button><button type="button" data-icon="📻" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">📻</button><button type="button" data-icon="🚙" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">🚙</button><button type="button" data-icon="⚙️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">⚙️</button><button type="button" data-icon="🔧" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">🔧</button><button type="button" data-icon="💺" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">💺</button><button type="button" data-icon="💡" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">💡</button><button type="button" data-icon="⚡" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">⚡</button><button type="button" data-icon="🏷️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">🏷️</button><button type="button" data-icon="🛢️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">🛢️</button><button type="button" data-icon="🛞" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">🛞</button></div>
+            <div id="new-icon-presets" class="flex flex-wrap gap-1.5"><button type="button" data-icon="🎵" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🎵</button><button type="button" data-icon="🔊" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🔊</button><button type="button" data-icon="📻" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">📻</button><button type="button" data-icon="🚙" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🚙</button><button type="button" data-icon="⚙️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">⚙️</button><button type="button" data-icon="🔧" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🔧</button><button type="button" data-icon="💺" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">💺</button><button type="button" data-icon="💡" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">💡</button><button type="button" data-icon="⚡" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">⚡</button><button type="button" data-icon="🏷️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🏷️</button><button type="button" data-icon="🛢️" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🛢️</button><button type="button" data-icon="🛞" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">🛞</button></div>
           </div>
           <div>
             <label class="block text-[11px] text-gray-400 mb-1">Nama Part / Produk</label>
-            <input type="text" id="new-title" placeholder="Contoh: Kabel Grounding HKS 5 Titik" class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
+            <input type="text" id="new-title" placeholder="Contoh: Kabel Grounding HKS 5 Titik" class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs text-white outline-none focus:border-amber-500">
           </div>
           <div>
             <label class="block text-[11px] text-gray-400 mb-1">Catatan Singkat</label>
-            <input type="text" id="new-note" placeholder="Contoh: Stater lebih enteng &amp; lampu lebih terang" class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
+            <input type="text" id="new-note" placeholder="Contoh: Stater lebih enteng &amp; lampu lebih terang" class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs text-white outline-none focus:border-amber-500">
           </div>
           <div>
             <label class="block text-[11px] text-gray-400 mb-1">Link Affiliate Shopee</label>
-            <input type="url" id="new-url" placeholder="https://s.shopee.co.id/..." class="w-full px-3 py-2 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber">
+            <input type="url" id="new-url" placeholder="https://s.shopee.co.id/..." class="w-full px-3 py-2 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-mono text-white outline-none focus:border-amber-500">
           </div>
-          <button id="add-part-btn" class="w-full py-2.5 rounded-xl bg-jdm-amber hover:bg-amber-400 text-carbon-900 font-bold text-xs transition active:scale-95">
+          <button id="add-part-btn" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition active:scale-95">
             + Tambahkan ke Katalog
           </button>
         </div>
@@ -507,315 +524,95 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">Urutan &amp; Edit Daftar Parts</h3>
-            <button id="auto-renumber-btn" class="px-2.5 py-1 rounded-lg bg-carbon-700 hover:bg-carbon-600 border border-carbon-600 text-[11px] font-mono text-jdm-amber transition active:scale-95">
+            <button id="auto-renumber-btn" class="px-2.5 py-1 rounded-lg bg-[#21262f] hover:bg-[#303642] border border-[#303642] text-[11px] font-mono text-amber-400 transition active:scale-95">
               # Auto-Nomor Ulang
             </button>
           </div>
           <div id="admin-parts-list" class="space-y-3">
-        <div class="admin-part-card bg-carbon-900 border border-carbon-700 rounded-xl p-3.5 space-y-2.5 transition" draggable="true" data-index="0">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="cursor-grab active:cursor-grabbing px-1.5 py-0.5 rounded bg-carbon-800 border border-carbon-700 font-mono text-xs text-gray-400 select-none">☰</span>
-              <span class="font-mono text-xs font-bold text-jdm-amber">URUTAN #1 (KODE #01)</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="movePart(0, -1)" disabled="" class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬆️</button>
-              <button type="button" onclick="movePart(0, 1)" class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬇️</button>
-              <button type="button" onclick="deletePart(0)" class="ml-1 text-[11px] text-red-400 hover:text-red-300 font-semibold px-2 py-1 rounded bg-red-950/40 border border-red-900/50">Hapus</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kode</label>
-              <input type="text" value="01" onchange="updatePart(0, 'code', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber">
-            </div>
-            <div class="col-span-2">
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kategori</label>
-              <select onchange="updatePart(0, 'category', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-                <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="bg-carbon-800/60 border border-carbon-700/80 rounded-lg p-2 space-y-1.5">
+          <div draggable="true" data-index="0" class="admin-part-item bg-[#0d0f12] border border-[#252b36] rounded-xl p-3 space-y-2 transition">
             <div class="flex items-center justify-between gap-2">
-              <label class="block text-[10px] font-semibold text-gray-300">Ikon / Tanda Item</label>
-              <input type="text" maxlength="6" value="🏷️" onchange="updatePart(0, 'icon', this.value)" class="w-16 px-2 py-1 bg-carbon-900 border border-carbon-600 rounded text-center text-xs font-bold text-jdm-amber outline-none focus:border-jdm-amber">
+              <div class="flex items-center gap-1.5">
+                <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
+                <input type="text" value="01" onchange="updatePart(0, 'code', this.value)" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500">
+                <input type="text" value="🏷️" maxlength="6" onchange="updatePart(0, 'icon', this.value)" class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500">
+                <select onchange="updatePart(0, 'category', this.value)" class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
+                  <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="movePart(0, -1)" disabled="" class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Naik">↑</button>
+                <button type="button" onclick="movePart(0, 1)" class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Turun">↓</button>
+                <button type="button" onclick="deletePart(0)" class="p-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-xs font-bold px-1.5" title="Hapus">×</button>
+              </div>
             </div>
-            <div class="flex flex-wrap gap-1">
-              
-                <button type="button" onclick="updatePart(0, 'icon', '🎵')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🎵</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '🔊')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🔊</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '📻')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">📻</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '🚙')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🚙</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '⚙️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">⚙️</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '🔧')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🔧</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '💺')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">💺</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '💡')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">💡</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '⚡')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">⚡</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '🏷️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-jdm-amber/20 border border-jdm-amber text-white">🏷️</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '🛢️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🛢️</button>
-              
-                <button type="button" onclick="updatePart(0, 'icon', '🛞')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🛞</button>
-              
+            <input type="text" value="Talang Air Kalcer" placeholder="Nama Part" onchange="updatePart(0, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500">
+            <input type="text" value="Talang air silver buat Suzuki VES." placeholder="Catatan singkat" onchange="updatePart(0, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500">
+            <input type="url" value="https://s.shopee.co.id/4VesDHUt5A" placeholder="https://s.shopee.co.id/..." onchange="updatePart(0, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500">
+          </div>
+        
+          <div draggable="true" data-index="1" class="admin-part-item bg-[#0d0f12] border border-[#252b36] rounded-xl p-3 space-y-2 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
+                <input type="text" value="02" onchange="updatePart(1, 'code', this.value)" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500">
+                <input type="text" value="💡" maxlength="6" onchange="updatePart(1, 'icon', this.value)" class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500">
+                <select onchange="updatePart(1, 'category', this.value)" class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
+                  <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="movePart(1, -1)" class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Naik">↑</button>
+                <button type="button" onclick="movePart(1, 1)" class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Turun">↓</button>
+                <button type="button" onclick="deletePart(1)" class="p-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-xs font-bold px-1.5" title="Hapus">×</button>
+              </div>
             </div>
+            <input type="text" value="Lampu Utama H4 Terang" placeholder="Nama Part" onchange="updatePart(1, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500">
+            <input type="text" value="Lampu utama terang PnP dan OEM look." placeholder="Catatan singkat" onchange="updatePart(1, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500">
+            <input type="url" value="https://s.shopee.co.id/8KramNWKyz" placeholder="https://s.shopee.co.id/..." onchange="updatePart(1, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500">
           </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Nama Produk</label>
-            <input type="text" value="Talang Air Kalcer" onchange="updatePart(0, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
+        
+          <div draggable="true" data-index="2" class="admin-part-item bg-[#0d0f12] border border-[#252b36] rounded-xl p-3 space-y-2 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
+                <input type="text" value="03" onchange="updatePart(2, 'code', this.value)" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500">
+                <input type="text" value="💡" maxlength="6" onchange="updatePart(2, 'icon', this.value)" class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500">
+                <select onchange="updatePart(2, 'category', this.value)" class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
+                  <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="movePart(2, -1)" class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Naik">↑</button>
+                <button type="button" onclick="movePart(2, 1)" class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Turun">↓</button>
+                <button type="button" onclick="deletePart(2)" class="p-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-xs font-bold px-1.5" title="Hapus">×</button>
+              </div>
+            </div>
+            <input type="text" value="Lampu Tembak Kuning Putih" placeholder="Nama Part" onchange="updatePart(2, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500">
+            <input type="text" value="Lampu tembak buat maksimalin penerangan." placeholder="Catatan singkat" onchange="updatePart(2, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500">
+            <input type="url" value="https://s.shopee.co.id/3qPBQFWdMq" placeholder="https://s.shopee.co.id/..." onchange="updatePart(2, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500">
           </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Catatan Singkat</label>
-            <input type="text" value="Talang air silver buat Suzuki VES." onchange="updatePart(0, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">URL Shopee</label>
-            <input type="url" value="https://s.shopee.co.id/4VesDHUt5A" onchange="updatePart(0, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-gray-300 outline-none focus:border-jdm-amber">
+        
+          <div draggable="true" data-index="3" class="admin-part-item bg-[#0d0f12] border border-[#252b36] rounded-xl p-3 space-y-2 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
+                <input type="text" value="04" onchange="updatePart(3, 'code', this.value)" class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500">
+                <input type="text" value="💺" maxlength="6" onchange="updatePart(3, 'icon', this.value)" class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500">
+                <select onchange="updatePart(3, 'category', this.value)" class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
+                  <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris">Eksterior &amp; Aksesoris</option><option value="Interior" selected="">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="movePart(3, -1)" class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Naik">↑</button>
+                <button type="button" onclick="movePart(3, 1)" disabled="" class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Turun">↓</button>
+                <button type="button" onclick="deletePart(3)" class="p-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-xs font-bold px-1.5" title="Hapus">×</button>
+              </div>
+            </div>
+            <input type="text" value="Stir Ganteng Kalcer" placeholder="Nama Part" onchange="updatePart(3, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500">
+            <input type="text" value="Stir nyaman tapi ganteng, belum termasuk bosskit." placeholder="Catatan singkat" onchange="updatePart(3, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500">
+            <input type="url" value="https://s.shopee.co.id/8pnrNOeSAG" placeholder="https://s.shopee.co.id/..." onchange="updatePart(3, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500">
           </div>
         </div>
-      
-        <div class="admin-part-card bg-carbon-900 border border-carbon-700 rounded-xl p-3.5 space-y-2.5 transition" draggable="true" data-index="1">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="cursor-grab active:cursor-grabbing px-1.5 py-0.5 rounded bg-carbon-800 border border-carbon-700 font-mono text-xs text-gray-400 select-none">☰</span>
-              <span class="font-mono text-xs font-bold text-jdm-amber">URUTAN #2 (KODE #02)</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="movePart(1, -1)" class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬆️</button>
-              <button type="button" onclick="movePart(1, 1)" class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬇️</button>
-              <button type="button" onclick="deletePart(1)" class="ml-1 text-[11px] text-red-400 hover:text-red-300 font-semibold px-2 py-1 rounded bg-red-950/40 border border-red-900/50">Hapus</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kode</label>
-              <input type="text" value="02" onchange="updatePart(1, 'code', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber">
-            </div>
-            <div class="col-span-2">
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kategori</label>
-              <select onchange="updatePart(1, 'category', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-                <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="bg-carbon-800/60 border border-carbon-700/80 rounded-lg p-2 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="block text-[10px] font-semibold text-gray-300">Ikon / Tanda Item</label>
-              <input type="text" maxlength="6" value="💡" onchange="updatePart(1, 'icon', this.value)" class="w-16 px-2 py-1 bg-carbon-900 border border-carbon-600 rounded text-center text-xs font-bold text-jdm-amber outline-none focus:border-jdm-amber">
-            </div>
-            <div class="flex flex-wrap gap-1">
-              
-                <button type="button" onclick="updatePart(1, 'icon', '🎵')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🎵</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '🔊')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🔊</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '📻')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">📻</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '🚙')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🚙</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '⚙️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">⚙️</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '🔧')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🔧</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '💺')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">💺</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '💡')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-jdm-amber/20 border border-jdm-amber text-white">💡</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '⚡')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">⚡</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '🏷️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🏷️</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '🛢️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🛢️</button>
-              
-                <button type="button" onclick="updatePart(1, 'icon', '🛞')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🛞</button>
-              
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Nama Produk</label>
-            <input type="text" value="Lampu Utama H4 Terang" onchange="updatePart(1, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Catatan Singkat</label>
-            <input type="text" value="Lampu utama terang PnP dan OEM look." onchange="updatePart(1, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">URL Shopee</label>
-            <input type="url" value="https://s.shopee.co.id/8KramNWKyz" onchange="updatePart(1, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-gray-300 outline-none focus:border-jdm-amber">
-          </div>
-        </div>
-      
-        <div class="admin-part-card bg-carbon-900 border border-carbon-700 rounded-xl p-3.5 space-y-2.5 transition" draggable="true" data-index="2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="cursor-grab active:cursor-grabbing px-1.5 py-0.5 rounded bg-carbon-800 border border-carbon-700 font-mono text-xs text-gray-400 select-none">☰</span>
-              <span class="font-mono text-xs font-bold text-jdm-amber">URUTAN #3 (KODE #03)</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="movePart(2, -1)" class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬆️</button>
-              <button type="button" onclick="movePart(2, 1)" class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬇️</button>
-              <button type="button" onclick="deletePart(2)" class="ml-1 text-[11px] text-red-400 hover:text-red-300 font-semibold px-2 py-1 rounded bg-red-950/40 border border-red-900/50">Hapus</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kode</label>
-              <input type="text" value="03" onchange="updatePart(2, 'code', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber">
-            </div>
-            <div class="col-span-2">
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kategori</label>
-              <select onchange="updatePart(2, 'category', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-                <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris" selected="">Eksterior &amp; Aksesoris</option><option value="Interior">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="bg-carbon-800/60 border border-carbon-700/80 rounded-lg p-2 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="block text-[10px] font-semibold text-gray-300">Ikon / Tanda Item</label>
-              <input type="text" maxlength="6" value="💡" onchange="updatePart(2, 'icon', this.value)" class="w-16 px-2 py-1 bg-carbon-900 border border-carbon-600 rounded text-center text-xs font-bold text-jdm-amber outline-none focus:border-jdm-amber">
-            </div>
-            <div class="flex flex-wrap gap-1">
-              
-                <button type="button" onclick="updatePart(2, 'icon', '🎵')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🎵</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '🔊')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🔊</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '📻')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">📻</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '🚙')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🚙</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '⚙️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">⚙️</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '🔧')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🔧</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '💺')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">💺</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '💡')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-jdm-amber/20 border border-jdm-amber text-white">💡</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '⚡')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">⚡</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '🏷️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🏷️</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '🛢️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🛢️</button>
-              
-                <button type="button" onclick="updatePart(2, 'icon', '🛞')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🛞</button>
-              
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Nama Produk</label>
-            <input type="text" value="Lampu Tembak Kuning Putih" onchange="updatePart(2, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Catatan Singkat</label>
-            <input type="text" value="Lampu tembak buat maksimalin penerangan." onchange="updatePart(2, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">URL Shopee</label>
-            <input type="url" value="https://s.shopee.co.id/3qPBQFWdMq" onchange="updatePart(2, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-gray-300 outline-none focus:border-jdm-amber">
-          </div>
-        </div>
-      
-        <div class="admin-part-card bg-carbon-900 border border-carbon-700 rounded-xl p-3.5 space-y-2.5 transition" draggable="true" data-index="3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="cursor-grab active:cursor-grabbing px-1.5 py-0.5 rounded bg-carbon-800 border border-carbon-700 font-mono text-xs text-gray-400 select-none">☰</span>
-              <span class="font-mono text-xs font-bold text-jdm-amber">URUTAN #4 (KODE #04)</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="movePart(3, -1)" class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬆️</button>
-              <button type="button" onclick="movePart(3, 1)" disabled="" class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬇️</button>
-              <button type="button" onclick="deletePart(3)" class="ml-1 text-[11px] text-red-400 hover:text-red-300 font-semibold px-2 py-1 rounded bg-red-950/40 border border-red-900/50">Hapus</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kode</label>
-              <input type="text" value="04" onchange="updatePart(3, 'code', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber">
-            </div>
-            <div class="col-span-2">
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kategori</label>
-              <select onchange="updatePart(3, 'category', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-                <option value="Audio &amp; Elektrikal">Audio &amp; Elektrikal</option><option value="Eksterior &amp; Aksesoris">Eksterior &amp; Aksesoris</option><option value="Interior" selected="">Interior</option><option value="Mesin">Mesin</option><option value="Perawatan &amp; DIY">Perawatan &amp; DIY</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="bg-carbon-800/60 border border-carbon-700/80 rounded-lg p-2 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="block text-[10px] font-semibold text-gray-300">Ikon / Tanda Item</label>
-              <input type="text" maxlength="6" value="💺" onchange="updatePart(3, 'icon', this.value)" class="w-16 px-2 py-1 bg-carbon-900 border border-carbon-600 rounded text-center text-xs font-bold text-jdm-amber outline-none focus:border-jdm-amber">
-            </div>
-            <div class="flex flex-wrap gap-1">
-              
-                <button type="button" onclick="updatePart(3, 'icon', '🎵')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🎵</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '🔊')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🔊</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '📻')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">📻</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '🚙')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🚙</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '⚙️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">⚙️</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '🔧')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🔧</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '💺')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-jdm-amber/20 border border-jdm-amber text-white">💺</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '💡')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">💡</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '⚡')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">⚡</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '🏷️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🏷️</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '🛢️')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🛢️</button>
-              
-                <button type="button" onclick="updatePart(3, 'icon', '🛞')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300">🛞</button>
-              
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Nama Produk</label>
-            <input type="text" value="Stir Ganteng Kalcer" onchange="updatePart(3, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Catatan Singkat</label>
-            <input type="text" value="Stir nyaman tapi ganteng, belum termasuk bosskit." onchange="updatePart(3, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">URL Shopee</label>
-            <input type="url" value="https://s.shopee.co.id/8pnrNOeSAG" onchange="updatePart(3, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-gray-300 outline-none focus:border-jdm-amber">
-          </div>
-        </div>
-      </div>
         </div>
 
       </div>
@@ -823,9 +620,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-carbon-900 border border-jdm-amber/50 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
-    Notifikasi
-  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0d0f12] border border-amber-500/50 text-xs font-semibold text-white shadow-xl pointer-events-none transition-opacity duration-300 opacity-0">Kode HTML bersih berhasil disalin!</div>
 
   <!-- ================= APPLICATION LOGIC ================= -->
   <script id="catalog-script">
@@ -883,7 +678,7 @@
 ];
 
     const ICON_PRESETS = ["🎵", "🔊", "📻", "🚙", "⚙️", "🔧", "💺", "💡", "⚡", "🏷️", "🛢️", "🛞"];
-    const STORAGE_KEY = "alberttt_archives_2000_jdm_v2";
+    const STORAGE_KEY = "alberttt_archives_2000_jdm_v3";
 
     let profileData = { ...DEFAULT_PROFILE };
     let categoriesData = [...DEFAULT_CATEGORIES];
@@ -960,8 +755,8 @@
       tabsEl.innerHTML = allTabs.map(cat => {
         const isActive = selectedCategory === cat;
         const cls = isActive
-          ? "cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-jdm-amber text-carbon-900 shadow-md"
-          : "cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-carbon-800 text-gray-300 border border-carbon-700 hover:border-carbon-600";
+          ? "cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-amber-500 text-zinc-950 shadow-md"
+          : "cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#161a20] text-gray-300 border border-[#252b36] hover:border-[#303642]";
         return `<button type="button" data-category="${escapeHTML(cat)}" class="${cls}">${escapeHTML(cat)}</button>`;
       }).join("");
 
@@ -973,7 +768,6 @@
         });
       });
 
-      // Update select dropdown in Add Part form
       const newCatSelect = document.getElementById("new-category");
       if (newCatSelect) {
         newCatSelect.innerHTML = categoriesData.map(c =>
@@ -981,11 +775,10 @@
         ).join("");
       }
 
-      // Render admin category chips
       const adminCatList = document.getElementById("admin-categories-list");
       if (adminCatList) {
         adminCatList.innerHTML = categoriesData.map((cat, idx) => `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-carbon-800 border border-carbon-600 text-xs text-gray-200">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161a20] border border-[#303642] text-xs text-gray-200">
             <span>${escapeHTML(cat)}</span>
             <button type="button" onclick="deleteCategory(${idx})" class="text-gray-400 hover:text-red-400 font-bold ml-0.5" title="Hapus kategori">×</button>
           </span>
@@ -1016,15 +809,15 @@
 
       emptyState.classList.add("hidden");
       container.innerHTML = filtered.map(part => `
-        <article class="group bg-carbon-800/95 hover:bg-carbon-800 border border-carbon-700 hover:border-jdm-amber/50 rounded-2xl p-4 transition-all duration-200 shadow-lg">
+        <article class="part-card group bg-[#161a20]/95 hover:bg-[#1a1f26] border border-[#252b36] hover:border-amber-500/50 rounded-2xl p-4 shadow-lg">
           <div class="flex items-start gap-3.5">
             <!-- Kode Nomor Badge & Customizable Icon -->
             <div class="shrink-0 flex flex-col items-center gap-1.5">
-              <div class="w-12 h-12 rounded-xl bg-carbon-900 border border-carbon-700 group-hover:border-jdm-amber/40 flex flex-col items-center justify-center transition">
+              <div class="w-12 h-12 rounded-xl bg-[#0d0f12] border border-[#252b36] group-hover:border-amber-500/40 flex flex-col items-center justify-center transition">
                 <span class="font-mono text-[10px] text-gray-400 leading-none">PART</span>
-                <span class="font-mono text-base font-extrabold text-jdm-amber leading-tight">#${escapeHTML(part.code)}</span>
+                <span class="font-mono text-base font-extrabold text-amber-400 leading-tight">#${escapeHTML(part.code)}</span>
               </div>
-              <div class="w-9 h-8 rounded-lg bg-carbon-900/90 flex items-center justify-center border border-carbon-700/80 group-hover:border-jdm-amber/40 shadow-inner transition">
+              <div class="w-9 h-8 rounded-lg bg-[#0d0f12]/90 flex items-center justify-center border border-[#252b36] group-hover:border-amber-500/40 shadow-inner transition">
                 <span class="text-base leading-none select-none">${escapeHTML(part.icon || "🏷️")}</span>
               </div>
             </div>
@@ -1032,14 +825,14 @@
             <!-- Content Info -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-carbon-900 border border-carbon-700 text-[10px] font-semibold text-gray-300">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0d0f12] border border-[#252b36] text-[10px] font-semibold text-gray-300">
                   <span>${escapeHTML(part.icon || "🏷️")}</span>
                   <span>${escapeHTML(part.category)}</span>
                 </span>
-                <span class="font-mono text-[10px] text-gray-500">SHOPEE</span>
+                <span class="font-mono text-[10px] font-bold text-orange-500">SHOPEE</span>
               </div>
 
-              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-jdm-amber transition">
+              <h2 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-amber-400 transition">
                 ${escapeHTML(part.title)}
               </h2>
 
@@ -1047,7 +840,7 @@
 
               <div class="mt-3.5">
                 <a href="${escapeHTML(part.url)}" target="_blank" rel="noopener noreferrer"
-                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-jdm-orange to-jdm-shopee hover:brightness-110 text-white font-bold text-xs tracking-wide shadow-md shadow-orange-950/50 transition active:scale-[0.98]">
+                   class="btn-shopee w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs tracking-wide transition active:scale-[0.98]">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                   </svg>
@@ -1058,98 +851,41 @@
           </div>
         </article>
       `).join("");
+
+      updateScrollClip();
     }
 
-    function renderAdminParts() {
-      const container = document.getElementById("admin-parts-list");
-      container.innerHTML = partsData.map((part, idx) => `
-        <div class="admin-part-card bg-carbon-900 border border-carbon-700 rounded-xl p-3.5 space-y-2.5 transition" draggable="true" data-index="${idx}">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="cursor-grab active:cursor-grabbing px-1.5 py-0.5 rounded bg-carbon-800 border border-carbon-700 font-mono text-xs text-gray-400 select-none">☰</span>
-              <span class="font-mono text-xs font-bold text-jdm-amber">URUTAN #${idx + 1} (KODE #${escapeHTML(part.code)})</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="movePart(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬆️</button>
-              <button type="button" onclick="movePart(${idx}, 1)" ${idx === partsData.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded bg-carbon-800 hover:bg-carbon-700 disabled:opacity-30 border border-carbon-600 text-xs text-white transition">⬇️</button>
-              <button type="button" onclick="deletePart(${idx})" class="ml-1 text-[11px] text-red-400 hover:text-red-300 font-semibold px-2 py-1 rounded bg-red-950/40 border border-red-900/50">Hapus</button>
-            </div>
-          </div>
+    function updateScrollClip() {
+      const searchBar = document.getElementById("sticky-search-bar");
+      if (!searchBar) return;
+      const barRect = searchBar.getBoundingClientRect();
+      // Hanya aktifkan saat search bar sudah menempel di atas (scroll melewati header)
+      const isSticky = barRect.top <= 4;
+      const cutoff = barRect.bottom - 6;
 
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kode</label>
-              <input type="text" value="${escapeHTML(part.code)}" onchange="updatePart(${idx}, 'code', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-white outline-none focus:border-jdm-amber" />
-            </div>
-            <div class="col-span-2">
-              <label class="block text-[10px] text-gray-400 mb-0.5">Kategori</label>
-              <select onchange="updatePart(${idx}, 'category', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber">
-                ${categoriesData.map(c => `<option value="${escapeHTML(c)}" ${c === part.category ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-
-          <div class="bg-carbon-800/60 border border-carbon-700/80 rounded-lg p-2 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="block text-[10px] font-semibold text-gray-300">Ikon / Tanda Item</label>
-              <input type="text" maxlength="6" value="${escapeHTML(part.icon || '🏷️')}" onchange="updatePart(${idx}, 'icon', this.value)" class="w-16 px-2 py-1 bg-carbon-900 border border-carbon-600 rounded text-center text-xs font-bold text-jdm-amber outline-none focus:border-jdm-amber" />
-            </div>
-            <div class="flex flex-wrap gap-1">
-              ${ICON_PRESETS.map(ic => `
-                <button type="button" onclick="updatePart(${idx}, 'icon', '${ic}')" class="px-1.5 py-1 rounded text-xs transition active:scale-95 ${part.icon === ic ? 'bg-jdm-amber/20 border border-jdm-amber text-white' : 'bg-carbon-900 hover:bg-carbon-700 border border-carbon-700 text-gray-300'}">${ic}</button>
-              `).join("")}
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Nama Produk</label>
-            <input type="text" value="${escapeHTML(part.title)}" onchange="updatePart(${idx}, 'title', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber" />
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">Catatan Singkat</label>
-            <input type="text" value="${escapeHTML(part.note || '')}" onchange="updatePart(${idx}, 'note', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs text-white outline-none focus:border-jdm-amber" />
-          </div>
-
-          <div>
-            <label class="block text-[10px] text-gray-400 mb-0.5">URL Shopee</label>
-            <input type="url" value="${escapeHTML(part.url)}" onchange="updatePart(${idx}, 'url', this.value)" class="w-full px-2.5 py-1.5 bg-carbon-800 border border-carbon-600 rounded-lg text-xs font-mono text-gray-300 outline-none focus:border-jdm-amber" />
-          </div>
-        </div>
-      `).join("");
-
-      attachDragHandlers();
-    }
-
-    function attachDragHandlers() {
-      const cards = document.querySelectorAll(".admin-part-card");
-      cards.forEach(card => {
-        card.addEventListener("dragstart", () => {
-          draggedIndex = parseInt(card.getAttribute("data-index"), 10);
-          card.classList.add("opacity-50");
-        });
-        card.addEventListener("dragend", () => {
-          card.classList.remove("opacity-50");
-          cards.forEach(c => c.classList.remove("drag-over"));
-        });
-        card.addEventListener("dragover", e => {
-          e.preventDefault();
-          card.classList.add("drag-over");
-        });
-        card.addEventListener("dragleave", () => {
-          card.classList.remove("drag-over");
-        });
-        card.addEventListener("drop", e => {
-          e.preventDefault();
-          const targetIndex = parseInt(card.getAttribute("data-index"), 10);
-          if (draggedIndex !== null && draggedIndex !== targetIndex) {
-            const [moved] = partsData.splice(draggedIndex, 1);
-            partsData.splice(targetIndex, 0, moved);
-            saveData();
-            refreshAll();
-            showToast("Urutan part diperbarui!");
-          }
-        });
+      document.querySelectorAll(".part-card").forEach(card => {
+        if (!isSticky) {
+          card.style.opacity = "";
+          card.style.visibility = "";
+          card.style.pointerEvents = "";
+          return;
+        }
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom <= cutoff) {
+          card.style.opacity = "0";
+          card.style.visibility = "hidden";
+          card.style.pointerEvents = "none";
+        } else if (rect.top < cutoff) {
+          const visibleHeight = rect.bottom - cutoff;
+          const ratio = Math.max(0, Math.min(1, visibleHeight / Math.min(rect.height, 90)));
+          card.style.opacity = ratio.toFixed(2);
+          card.style.visibility = ratio < 0.05 ? "hidden" : "visible";
+          card.style.pointerEvents = ratio < 0.4 ? "none" : "";
+        } else {
+          card.style.opacity = "";
+          card.style.visibility = "";
+          card.style.pointerEvents = "";
+        }
       });
     }
 
@@ -1183,6 +919,79 @@
       refreshAll();
       showToast("Kategori dihapus.");
     };
+
+    function renderAdminParts() {
+      const listEl = document.getElementById("admin-parts-list");
+      if (!listEl) return;
+
+      listEl.innerHTML = partsData.map((part, idx) => {
+        const catOptions = categoriesData.map(c =>
+          `<option value="${escapeHTML(c)}" ${part.category === c ? "selected" : ""}>${escapeHTML(c)}</option>`
+        ).join("");
+
+        return `
+          <div draggable="true" data-index="${idx}" class="admin-part-item bg-[#0d0f12] border border-[#252b36] rounded-xl p-3 space-y-2 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="cursor-grab text-gray-500 hover:text-gray-300 select-none px-1" title="Tarik untuk urutkan">☰</span>
+                <input type="text" value="${escapeHTML(part.code)}" onchange="updatePart(${idx}, 'code', this.value)"
+                       class="w-12 px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-center font-mono text-xs font-bold text-amber-400 outline-none focus:border-amber-500" />
+                <input type="text" value="${escapeHTML(part.icon || '🏷️')}" maxlength="6" onchange="updatePart(${idx}, 'icon', this.value)"
+                       class="w-11 px-1.5 py-1 bg-[#161a20] border border-[#303642] rounded text-center text-xs outline-none focus:border-amber-500" />
+                <select onchange="updatePart(${idx}, 'category', this.value)"
+                        class="px-2 py-1 bg-[#161a20] border border-[#303642] rounded text-[11px] text-gray-200 outline-none focus:border-amber-500 max-w-[135px]">
+                  ${catOptions}
+                </select>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="movePart(${idx}, -1)" ${idx === 0 ? "disabled" : ""}
+                        class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Naik">↑</button>
+                <button type="button" onclick="movePart(${idx}, 1)" ${idx === partsData.length - 1 ? "disabled" : ""}
+                        class="p-1 rounded bg-[#161a20] hover:bg-[#21262f] disabled:opacity-30 text-gray-300 text-xs" title="Turun">↓</button>
+                <button type="button" onclick="deletePart(${idx})"
+                        class="p-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-xs font-bold px-1.5" title="Hapus">×</button>
+              </div>
+            </div>
+            <input type="text" value="${escapeHTML(part.title)}" placeholder="Nama Part" onchange="updatePart(${idx}, 'title', this.value)"
+                   class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-xs font-semibold text-white outline-none focus:border-amber-500" />
+            <input type="text" value="${escapeHTML(part.note || '')}" placeholder="Catatan singkat" onchange="updatePart(${idx}, 'note', this.value)"
+                   class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] text-gray-300 outline-none focus:border-amber-500" />
+            <input type="url" value="${escapeHTML(part.url)}" placeholder="https://s.shopee.co.id/..." onchange="updatePart(${idx}, 'url', this.value)"
+                   class="w-full px-2.5 py-1.5 bg-[#161a20] border border-[#303642] rounded-lg text-[11px] font-mono text-orange-400 outline-none focus:border-amber-500" />
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".admin-part-item").forEach(item => {
+        item.addEventListener("dragstart", () => {
+          draggedIndex = Number(item.getAttribute("data-index"));
+          item.classList.add("opacity-50");
+        });
+        item.addEventListener("dragend", () => {
+          item.classList.remove("opacity-50");
+          listEl.querySelectorAll(".admin-part-item").forEach(el => el.classList.remove("drag-over"));
+        });
+        item.addEventListener("dragover", e => {
+          e.preventDefault();
+          item.classList.add("drag-over");
+        });
+        item.addEventListener("dragleave", () => {
+          item.classList.remove("drag-over");
+        });
+        item.addEventListener("drop", e => {
+          e.preventDefault();
+          item.classList.remove("drag-over");
+          const targetIndex = Number(item.getAttribute("data-index"));
+          if (draggedIndex !== null && draggedIndex !== targetIndex) {
+            const [moved] = partsData.splice(draggedIndex, 1);
+            partsData.splice(targetIndex, 0, moved);
+            saveData();
+            refreshAll();
+          }
+          draggedIndex = null;
+        });
+      });
+    }
 
     function refreshAll() {
       renderProfile();
@@ -1286,7 +1095,7 @@
       const presetWrap = document.getElementById("new-icon-presets");
       if (presetWrap) {
         presetWrap.innerHTML = ICON_PRESETS.map(ic =>
-          `<button type="button" data-icon="${ic}" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 hover:border-jdm-amber text-xs transition active:scale-95">${ic}</button>`
+          `<button type="button" data-icon="${ic}" class="new-icon-preset-btn px-2 py-1 rounded-lg bg-[#161a20] hover:bg-[#21262f] border border-[#303642] hover:border-amber-500 text-xs transition active:scale-95">${ic}</button>`
         ).join("");
         presetWrap.querySelectorAll(".new-icon-preset-btn").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -1442,6 +1251,10 @@
       // Download & Copy Clean HTML
       document.getElementById("download-html-btn").addEventListener("click", downloadIndexHTML);
       document.getElementById("copy-html-btn").addEventListener("click", copyCleanHTML);
+
+      // Hide cards cleanly before they pass behind the transparent search bar
+      window.addEventListener("scroll", updateScrollClip, { passive: true });
+      window.addEventListener("resize", updateScrollClip, { passive: true });
     });
   </script>
 
